@@ -1,0 +1,242 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summitfund - Find Your Next Adventure</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+
+    <!-- 1. PRELOADER -->
+    <div id="preloader">
+        <div class="preloader-text">Summitfund.</div>
+    </div>
+
+    <!-- 2. CURSOR GLOW -->
+    <div id="cursorGlow"></div>
+
+    <!-- 3. NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">Summitfund.</a>
+        
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="explore.html">Explore</a></li> <!-- UDAH DISAMBUNGIN KE EXPLORE -->
+            <li><a href="about.html">About</a></li>
+        </ul>
+
+        <!-- Tombol Hamburger untuk HP -->
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- 4. HERO SECTION -->
+    <header class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content">
+            <div class="hero-subtitle reveal">
+                <span class="line"></span>
+                <span>DISCOVER THE BEAUTY OF NATURE</span>
+            </div>
+            <h1 class="hero-title reveal">Find Your Next<br>Adventure.</h1>
+            <p class="hero-desc reveal">
+                Discover breathtaking destinations<br>
+                and experience the beauty of the mountains.
+            </p>
+            <!-- TOMBOL HERO UDAH GW ARAHIN KE EXPLORE -->
+            <a href="explore.html" class="btn-primary reveal">
+                Explore Destinations <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="scroll-down reveal">
+            <div class="mouse-icon"><div class="wheel"></div></div>
+            <span>Scroll Down</span>
+        </div>
+    </header>
+
+    <!-- AREA MAIN -->
+    <main class="main-wrapper">
+        
+        <!-- 5. FEATURED DESTINATIONS -->
+        <section class="section-container" id="destinations">
+            <div class="section-header reveal">
+                <div class="section-title-wrap">
+                    <span class="dash" aria-hidden="true"></span>
+                    <h2>Featured Destinations</h2>
+                </div>
+                <!-- TOMBOL VIEW ALL UDAH GW ARAHIN KE EXPLORE -->
+                <a href="explore.html" class="view-all">View All Destinations <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="dest-grid">
+                <div class="dest-card reveal">
+                    <img src="./image/Rinjani.jpeg" alt="Mount Rinjani">
+                    <div class="dest-info">
+                        <h3>Mount Rinjani</h3>
+                        <p><i class="fa-solid fa-location-dot"></i> Lombok, Indonesia</p>
+                        <p><i class="fa-solid fa-mountain"></i> 3.726 m</p>
+                        <a href="detail.html?gunung=Mount%20Rinjani&amp;prov=Lombok%2C%20Indonesia&amp;tinggi=3.726&amp;foto=./image/Rinjani.jpeg" class="btn-arrow" aria-label="Lihat detail Mount Rinjani"><i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="dest-card reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?q=80&w=800&auto=format&fit=crop" alt="Mount Bromo">
+                    <div class="dest-info">
+                        <h3>Mount Bromo</h3>
+                        <p><i class="fa-solid fa-location-dot"></i> East Java, Indonesia</p>
+                        <p><i class="fa-solid fa-mountain"></i> 2.329 m</p>
+                        <a href="detail.html?gunung=Mount%20Bromo&amp;prov=East%20Java%2C%20Indonesia&amp;tinggi=2.329&amp;foto=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1588668214407-6ea9a6d8c272%3Fq%3D80%26w%3D800%26auto%3Dformat%26fit%3Dcrop" class="btn-arrow" aria-label="Lihat detail Mount Bromo"><i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="dest-card reveal" style="transition-delay: 0.2s;">
+                    <img src="./image/Semeru.jpeg" alt="Mount Semeru">
+                    <div class="dest-info">
+                        <h3>Mount Semeru</h3>
+                        <p><i class="fa-solid fa-location-dot"></i> East Java, Indonesia</p>
+                        <p><i class="fa-solid fa-mountain"></i> 3.676 m</p>
+                        <a href="detail.html?gunung=Mount%20Semeru&amp;prov=East%20Java%2C%20Indonesia&amp;tinggi=3.676&amp;foto=./image/Semeru.jpeg" class="btn-arrow" aria-label="Lihat detail Mount Semeru"><i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="dest-card reveal" style="transition-delay: 0.3s;">
+                    <img src="./image/Merbabu.jpeg" alt="Mount Merbabu">
+                    <div class="dest-info">
+                        <h3>Mount Merbabu</h3>
+                        <p><i class="fa-solid fa-location-dot"></i> Central Java, Indonesia</p>
+                        <p><i class="fa-solid fa-mountain"></i> 3.145 m</p>
+                        <a href="detail.html?gunung=Mount%20Merbabu&amp;prov=Central%20Java%2C%20Indonesia&amp;tinggi=3.145&amp;foto=./image/Merbabu.jpeg" class="btn-arrow" aria-label="Lihat detail Mount Merbabu"><i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ABOUT -->
+        <section class="section-container about-section" id="about">
+            <div class="about-grid">
+                <div class="about-img reveal">
+                    <img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=1000&auto=format&fit=crop" alt="Hiker">
+                </div>
+                <div class="about-text reveal">
+                    <div class="subtitle">
+                        <span>ABOUT SUMMITFUND</span>
+                        <span class="line"></span>
+                    </div>
+                    <h2 class="section-title">The World Is Bigger<br>Than Your Comfort Zone.</h2>
+                    <p>Summitfund is built for those who seek adventure, appreciate nature, and find inspiration beyond the ordinary.</p>
+                    <a href="about.html" class="btn-outline">Our Story <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. JOURNAL -->
+        <section class="section-container">
+            <div class="section-header reveal">
+                <div class="section-title-wrap">
+                    <span class="dash" aria-hidden="true"></span>
+                    <h2>Mountain Journal</h2>
+                </div>
+                <a href="Journal.html" class="view-all">View More Articles <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="journal-grid">
+                <div class="journal-card reveal">
+                    <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=800&auto=format&fit=crop" alt="Forest">
+                    <div class="journal-info">
+                        <h3>Tips Pendakian untuk Pemula</h3>
+                        <p>Persiapan sederhana untuk perjalanan yang aman.</p>
+                    </div>
+                </div>
+                <div class="journal-card reveal" style="transition-delay: 0.1s;">
+                    <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=800&auto=format&fit=crop" alt="Tent">
+                    <div class="journal-info">
+                        <h3>Perlengkapan Wajib Mendaki</h3>
+                        <p>Barang penting yang tidak boleh ketinggalan.</p>
+                    </div>
+                </div>
+                <div class="journal-card reveal" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=800&auto=format&fit=crop" alt="Nature">
+                    <div class="journal-info">
+                        <h3>Menjaga Kelestarian Alam</h3>
+                        <p>Langkah kecil untuk alam yang lebih baik.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. GALLERY -->
+        <section class="section-container" id="gallery">
+            <div class="section-header reveal">
+                <div class="section-title-wrap">
+                    <span class="dash" aria-hidden="true"></span>
+                    <h2>Gallery</h2>
+                </div>
+                <a href="#gallery-grid" class="view-all">Lihat Semua <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="gallery-grid reveal" id="gallery-grid">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=400&auto=format&fit=crop" alt="Gal 1">
+                <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=400&auto=format&fit=crop" alt="Gal 2">
+                <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?q=80&w=400&auto=format&fit=crop" alt="Gal 3">
+                <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=400&auto=format&fit=crop" alt="Gal 4">
+                <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?q=80&w=400&auto=format&fit=crop" alt="Gal 5">
+                <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=400&auto=format&fit=crop" alt="Gal 6">
+            </div>
+        </section>
+
+        <!-- 9. NEWSLETTER -->
+        <section class="newsletter-section reveal">
+            <div class="newsletter-bg"></div>
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h2>Stay Inspired. Keep Exploring.</h2>
+                    <p>Subscribe to our journal and discover new places worth exploring.</p>
+                </div>
+                <form class="newsletter-form" onsubmit="event.preventDefault();">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 10. FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <a href="index.html" class="logo">Summitfund.</a>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="explore.html">Explore</a></li> <!-- UDAH DISAMBUNGIN KE EXPLORE -->
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <div class="socials">
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Summitfund. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+

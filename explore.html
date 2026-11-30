@@ -1,0 +1,717 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore Indonesia - Summitfund</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Panggil CSS Utama -->
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      /* --- MAIN SECTION --- */
+      .explore-main {
+        padding: 10rem 4rem 3rem;
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+
+      .explore-top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+
+      .explore-top-bar h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 2.5rem;
+        font-weight: 400;
+      }
+
+      .search-bar {
+        display: flex;
+        align-items: center;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50px;
+        padding: 0.8rem 1.5rem;
+        width: 300px;
+      }
+      .search-bar i {
+        color: #ccc;
+        margin-right: 1rem;
+      }
+      .search-bar input {
+        background: transparent;
+        border: none;
+        color: #fff;
+        outline: none;
+        width: 100%;
+        font-family: "Inter", sans-serif;
+      }
+
+      /* Filter Pills */
+      .filter-pills {
+        display: flex;
+        gap: 0.8rem;
+        margin-bottom: 3rem;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+      }
+      .filter-pills::-webkit-scrollbar {
+        display: none;
+      }
+
+      .pill {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.6rem 1.2rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50px;
+        color: #ccc;
+        text-decoration: none;
+        font-size: 0.85rem;
+        white-space: nowrap;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+      .pill.active,
+      .pill:hover {
+        background: #e5c07b;
+        color: #2e3827;
+        border-color: #e5c07b;
+      }
+
+      /* GRID 3 KOLOM */
+      .explore-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+      }
+
+      .explore-card {
+        position: relative;
+        height: 250px;
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: pointer;
+        background: #2e3827;
+      }
+
+      .explore-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .explore-card:hover img {
+        transform: scale(1.05);
+      }
+
+      .explore-card-info {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 2rem 1.5rem 1.5rem;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0) 100%
+        );
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+
+      .explore-card-info h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: #fff;
+      }
+
+      .explore-card-info p {
+        font-size: 0.8rem;
+        color: #ccc;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.3rem;
+      }
+      .explore-card-info p i {
+        color: #e5c07b;
+      }
+
+      .explore-arrow {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        text-decoration: none;
+        transition: background 0.3s;
+      }
+      .explore-arrow:hover {
+        background: #e5c07b;
+        color: #2e3827;
+        border-color: #e5c07b;
+      }
+
+      /* --- PAGINATION --- */
+      .pagination {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 2rem;
+      }
+
+      .pagination-text {
+        font-size: 0.85rem;
+        color: #aaa;
+      }
+
+      .page-numbers {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .page-btn {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #ccc;
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+
+      .page-btn.active {
+        background: #e5c07b;
+        color: #2e3827;
+        font-weight: 600;
+      }
+      .page-btn:hover:not(.active) {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      /* --- CTA BANNER --- */
+      .explore-cta {
+        position: relative;
+        max-width: 1280px;
+        margin: 0 auto 4rem;
+        border-radius: 16px;
+        overflow: hidden;
+        padding: 3rem 4rem;
+        background: url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1500&auto=format&fit=crop")
+          center/cover;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .explore-cta::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(57, 69, 46, 0.85);
+        z-index: 1;
+      }
+
+      .explore-cta-content {
+        position: relative;
+        z-index: 2;
+        color: #fff;
+      }
+
+      .explore-cta-subtitle {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+        margin-bottom: 0.5rem;
+      }
+      .explore-cta-subtitle .line {
+        width: 30px;
+        height: 1px;
+        background: #ddd;
+      }
+
+      .explore-cta h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 2.5rem;
+        font-weight: 400;
+        margin-bottom: 0.5rem;
+      }
+
+      .explore-cta p {
+        color: #ddd;
+        font-size: 1rem;
+      }
+
+      /* --- RESPONSIVE --- */
+      @media (max-width: 1024px) {
+        .explore-main {
+          padding: 8rem 2rem 3rem;
+        }
+        .explore-top-bar h2 {
+          font-size: 2rem;
+        }
+        .explore-cta {
+          flex-direction: column;
+          text-align: center;
+          padding: 3rem 2rem;
+        }
+        .explore-cta-subtitle {
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .explore-grid {
+          grid-template-columns: 1fr;
+        }
+        .explore-top-bar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .search-bar {
+          width: 100%;
+        }
+        .explore-cta h2 {
+          font-size: 2rem;
+        }
+        .pagination {
+          flex-direction: column;
+          gap: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. NAVBAR -->
+    <nav class="navbar scrolled">
+      <a href="index.html" class="logo">Summitfund.</a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html" class="active">Explore</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <!-- 2. MAIN LIST SECTION -->
+    <section class="explore-main">
+      <!-- Search & Title -->
+      <div class="explore-top-bar reveal">
+        <h2>Explore Indonesia's Majestic Mountains</h2>
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Search mountain..." />
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="filter-pills reveal" id="filterContainer">
+        <a href="#" class="pill active" data-filter="all"><i class="fa-solid fa-layer-group"></i> All</a>
+        <a href="#" class="pill" data-filter="Sumatra"><i class="fa-solid fa-location-dot"></i> Sumatra</a>
+        <a href="#" class="pill" data-filter="Java"><i class="fa-solid fa-mountain"></i> Java</a>
+        <a href="#" class="pill" data-filter="Bali"><i class="fa-solid fa-location-dot"></i> Bali & Nusa Tenggara</a>
+        <a href="#" class="pill" data-filter="Kalimantan"><i class="fa-regular fa-star"></i> Kalimantan</a>
+        <a href="#" class="pill" data-filter="Sulawesi"><i class="fa-solid fa-mountain"></i> Sulawesi</a>
+        <a href="#" class="pill" data-filter="Maluku"><i class="fa-solid fa-location-dot"></i> Maluku</a>
+        <a href="#" class="pill" data-filter="Papua"><i class="fa-solid fa-location-dot"></i> Papua</a>
+      </div>
+
+      <!-- PAGINATION -->
+      <div class="pagination reveal" id="paginationContainer">
+        <div class="pagination-text" id="paginationText">Showing 1-140 of 140 mountains</div>
+        <div class="page-numbers"></div>
+      </div>
+    </section>
+
+    <!-- 3. CTA BANNER -->
+    <section class="explore-cta reveal">
+      <div class="explore-cta-content">
+        <div class="explore-cta-subtitle">
+          <span class="line"></span>
+          <span>READY FOR YOUR NEXT SUMMIT?</span>
+        </div>
+        <h2>Plan Your Adventure Now</h2>
+        <p>Explore more mountains and start your journey today.</p>
+      </div>
+      <a
+        href="index.html#destinations"
+        class="btn-outline"
+        style="white-space: nowrap; padding: 1rem 2.5rem"
+        >Explore Maps <i class="fa-solid fa-arrow-right"></i
+      ></a>
+    </section>
+
+    <!-- 4. FOOTER -->
+    <footer class="footer">
+      <div class="footer-content">
+        <a href="index.html" class="logo">Summitfund.</a>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="socials">
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Summitfund. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Panggil script utama (navbar, dll) -->
+    <script src="script.js"></script>
+
+    <!-- SCRIPT DATA & LOGIKA GABUNGAN -->
+    <script>
+      // 1. DATA GUNUNG (SUDAH BEBAS DUPLIKAT)
+      const dataGunung = [
+        { nama: "Puncak Jaya", prov: "Papua", tinggi: "4.884" },
+        { nama: "Kerinci", prov: "Sumatra", tinggi: "3.805" },
+        { nama: "Semeru", prov: "Java", tinggi: "3.676" },
+        { nama: "Rinjani", prov: "NTB", tinggi: "3.726" },
+        { nama: "Merbabu", prov: "Java", tinggi: "3.145" },
+        { nama: "Sumbing", prov: "Java", tinggi: "3.371" },
+        { nama: "Kelimutu", prov: "NTT", tinggi: "1.639" },
+        { nama: "Bromo", prov: "Java", tinggi: "2.329" },
+        { nama: "Dempo", prov: "Sumatra", tinggi: "3.173" },
+        { nama: "Latimojong", prov: "Sulawesi", tinggi: "3.478" },
+        { nama: "Dieng", prov: "Java", tinggi: "2.565" },
+        { nama: "Ijen", prov: "Java", tinggi: "2.443" },
+        { nama: "Agung", prov: "Bali", tinggi: "3.031" },
+        { nama: "Tambora", prov: "NTB", tinggi: "2.850" },
+        { nama: "Leuser", prov: "Sumatra", tinggi: "3.466" },
+        { nama: "Ciremai", prov: "Java", tinggi: "3.078" },
+        { nama: "Slamet", prov: "Java", tinggi: "3.428" },
+        { nama: "Sindoro", prov: "Java", tinggi: "3.153" },
+        { nama: "Arjuno", prov: "Java", tinggi: "3.339" },
+        { nama: "Lawu", prov: "Java", tinggi: "3.265" },
+        { nama: "Merapi", prov: "Java", tinggi: "2.930" },
+        { nama: "Prau", prov: "Java", tinggi: "2.590" },
+        { nama: "Ungaran", prov: "Java", tinggi: "2.050" },
+        { nama: "Muria", prov: "Java", tinggi: "1.602" },
+        { nama: "Rantemario", prov: "Sulawesi", tinggi: "3.478" },
+        { nama: "Bawakaraeng", prov: "Sulawesi", tinggi: "2.830" },
+        { nama: "Lokon", prov: "Sulawesi", tinggi: "1.580" },
+        { nama: "Bukit Raya", prov: "Kalimantan", tinggi: "2.278" },
+        { nama: "Bukit Baka", prov: "Kalimantan", tinggi: "1.620" },
+        { nama: "Palung", prov: "Kalimantan", tinggi: "1.116" },
+        { nama: "Binaiya", prov: "Maluku", tinggi: "3.027" },
+        { nama: "Api Siau", prov: "Sulawesi", tinggi: "1.827" },
+        { nama: "Gamalama", prov: "Maluku", tinggi: "1.715" },
+        { nama: "Trijaya", prov: "Papua", tinggi: "4.750" },
+        { nama: "Yamin", prov: "Papua", tinggi: "4.595" },
+        { nama: "Mandala", prov: "Papua", tinggi: "4.640" },
+        { nama: "Bintang", prov: "Papua", tinggi: "4.715" },
+        { nama: "Wijaya", prov: "Papua", tinggi: "4.700" },
+        { nama: "Krakatau", prov: "Lampung", tinggi: "813" },
+        { nama: "Tangkuban Perahu", prov: "Java", tinggi: "2.084" },
+        { nama: "Gede", prov: "Java", tinggi: "2.958" },
+        { nama: "Pangrango", prov: "Java", tinggi: "3.019" },
+        { nama: "Salak", prov: "Java", tinggi: "2.211" },
+        { nama: "Papandayan", prov: "Java", tinggi: "2.665" },
+        { nama: "Galunggung", prov: "Java", tinggi: "2.167" },
+        { nama: "Talang", prov: "Sumatra", tinggi: "2.597" },
+        { nama: "Marapi", prov: "Sumatra", tinggi: "2.891" },
+        { nama: "Singgalang", prov: "Sumatra", tinggi: "2.877" },
+        { nama: "Tandikat", prov: "Sumatra", tinggi: "2.438" },
+        { nama: "Sago", prov: "Sumatra", tinggi: "2.261" },
+        { nama: "Sinabung", prov: "Sumatra", tinggi: "2.460" },
+        { nama: "Sibayak", prov: "Sumatra", tinggi: "2.212" },
+        { nama: "Pesagi", prov: "Sumatra", tinggi: "3.000" },
+        { nama: "Rajabasa", prov: "Lampung", tinggi: "1.281" },
+        { nama: "Pesawaran", prov: "Lampung", tinggi: "1.662" },
+        { nama: "Betung", prov: "Sumatra", tinggi: "2.487" },
+        { nama: "Hulubelu", prov: "Lampung", tinggi: "1.040" },
+        { nama: "Tanggamus", prov: "Lampung", tinggi: "2.102" },
+        { nama: "Sekincau", prov: "Lampung", tinggi: "1.719" },
+        { nama: "Pugung", prov: "Lampung", tinggi: "1.163" },
+        { nama: "Batur", prov: "Bali", tinggi: "1.717" },
+        { nama: "Batukaru", prov: "Bali", tinggi: "2.276" },
+        { nama: "Catur", prov: "Bali", tinggi: "2.096" },
+        { nama: "Lesung", prov: "Bali", tinggi: "1.865" },
+        { nama: "Munduk", prov: "Bali", tinggi: "1.400" },
+        { nama: "Tanjong", prov: "NTB", tinggi: "2.300" },
+        { nama: "Sangeang", prov: "NTB", tinggi: "1.949" },
+        { nama: "Sasak", prov: "NTB", tinggi: "1.000" },
+        { nama: "Patah", prov: "NTB", tinggi: "1.500" },
+        { nama: "Egon", prov: "NTT", tinggi: "1.703" },
+        { nama: "Rokatenda", prov: "NTT", tinggi: "875" },
+        { nama: "Iliboleng", prov: "NTT", tinggi: "1.659" },
+        { nama: "Lewotobi", prov: "NTT", tinggi: "1.703" },
+        { nama: "Inerie", prov: "NTT", tinggi: "2.245" },
+        { nama: "Mbeliling", prov: "NTT", tinggi: "1.200" },
+        { nama: "Ranakah", prov: "NTT", tinggi: "2.300" },
+        { nama: "Poco Leok", prov: "NTT", tinggi: "1.600" },
+        { nama: "Sokoria", prov: "NTT", tinggi: "1.500" },
+        { nama: "Kelabuh", prov: "NTT", tinggi: "1.400" },
+        { nama: "Klabat", prov: "Sulawesi", tinggi: "1.995" },
+        { nama: "Mahawu", prov: "Sulawesi", tinggi: "1.311" },
+        { nama: "Empung", prov: "Sulawesi", tinggi: "1.340" },
+        { nama: "Masarang", prov: "Sulawesi", tinggi: "1.250" },
+        { nama: "Tondano", prov: "Sulawesi", tinggi: "1.200" },
+        { nama: "Soputan", prov: "Sulawesi", tinggi: "1.784" },
+        { nama: "Ambang", prov: "Sulawesi", tinggi: "1.795" },
+        { nama: "Kwandang", prov: "Sulawesi", tinggi: "2.100" },
+        { nama: "Gambuta", prov: "Sulawesi", tinggi: "2.200" },
+        { nama: "Tilongkabila", prov: "Sulawesi", tinggi: "1.600" },
+        { nama: "Gamkonora", prov: "Maluku", tinggi: "1.635" },
+        { nama: "Ibu", prov: "Maluku", tinggi: "1.325" },
+        { nama: "Todoko-Ranau", prov: "Maluku", tinggi: "1.600" },
+        { nama: "Dukono", prov: "Maluku", tinggi: "1.335" },
+        { nama: "Tobaru", prov: "Maluku", tinggi: "1.035" },
+        { nama: "Jailolo", prov: "Maluku", tinggi: "1.130" },
+        { nama: "Kie Matubu", prov: "Maluku", tinggi: "1.000" },
+        { nama: "Bibinoi", prov: "Maluku", tinggi: "900" },
+        { nama: "Sahu", prov: "Maluku", tinggi: "800" },
+        { nama: "Amasing", prov: "Maluku", tinggi: "700" },
+        { nama: "Cycloop", prov: "Papua", tinggi: "2.100" },
+        { nama: "Bouganville", prov: "Papua", tinggi: "2.000" },
+        { nama: "Foja", prov: "Papua", tinggi: "2.200" },
+        { nama: "Arfak", prov: "Papua", tinggi: "2.900" },
+        { nama: "Mamberamo", prov: "Papua", tinggi: "2.500" },
+        { nama: "Gauttier", prov: "Papua", tinggi: "2.300" },
+        { nama: "Sudirman", prov: "Papua", tinggi: "4.800" },
+        { nama: "Jayawijaya", prov: "Papua", tinggi: "4.884" },
+        { nama: "Pegunungan Bintang", prov: "Papua", tinggi: "4.700" },
+        { nama: "Puncak Trikora", prov: "Papua", tinggi: "4.730" },
+        { nama: "Besar", prov: "Kalimantan", tinggi: "1.890" },
+        { nama: "Halau-Halau", prov: "Kalimantan", tinggi: "1.892" },
+        { nama: "Liangpran", prov: "Kalimantan", tinggi: "1.700" },
+        { nama: "Meratus", prov: "Kalimantan", tinggi: "1.800" },
+        { nama: "Sambung", prov: "Kalimantan", tinggi: "1.500" },
+        { nama: "Pamaton", prov: "Kalimantan", tinggi: "1.400" },
+        { nama: "Batu Daya", prov: "Kalimantan", tinggi: "1.200" },
+        { nama: "Pulau Laut", prov: "Kalimantan", tinggi: "1.000" },
+        { nama: "Sekarat", prov: "Kalimantan", tinggi: "900" },
+        { nama: "Puting Beliung", prov: "Kalimantan", tinggi: "1.100" },
+        { nama: "Tampomas", prov: "Java", tinggi: "1.684" },
+        { nama: "Tilu", prov: "Java", tinggi: "1.500" },
+        { nama: "Bongkok", prov: "Java", tinggi: "1.200" },
+        { nama: "Kendeng", prov: "Java", tinggi: "1.200" },
+        { nama: "Sumbing (Jateng)", prov: "Java", tinggi: "3.371" },
+        { nama: "Kembang", prov: "Java", tinggi: "2.100" },
+        { nama: "Wilis", prov: "Java", tinggi: "2.563" },
+        { nama: "Kelud", prov: "Java", tinggi: "1.731" },
+        { nama: "Kawi", prov: "Java", tinggi: "2.551" },
+        { nama: "Butak", prov: "Java", tinggi: "2.868" },
+        { nama: "Anak Krakatau", prov: "Lampung", tinggi: "157" },
+        { nama: "Pulosari", prov: "Java", tinggi: "1.346" },
+        { nama: "Karang", prov: "Java", tinggi: "1.778" },
+        { nama: "Aseupan", prov: "Java", tinggi: "1.200" },
+        { nama: "Gede (Sukabumi)", prov: "Java", tinggi: "2.958" },
+        { nama: "Sanggabuana", prov: "Java", tinggi: "1.291" },
+        { nama: "Cupu", prov: "Java", tinggi: "1.400" },
+        { nama: "Kencana", prov: "Java", tinggi: "1.200" },
+        { nama: "Batur (Jateng)", prov: "Java", tinggi: "1.500" },
+        { nama: "Rogojembangan", prov: "Java", tinggi: "2.177" },
+      ];
+
+      const itemsPerPage = 10;
+
+      // Variabel State
+      let filteredData = [...dataGunung];
+      let currentPage = 1;
+      let searchTerm = "";
+      let activeFilter = "all";
+
+      // 2. FUNGSI BIKIN GRID
+      function renderGrid() {
+        const mainSection = document.querySelector(".explore-main");
+        const pagination = document.querySelector(".pagination");
+
+        const oldGrid = document.querySelectorAll(".page-content");
+        oldGrid.forEach((el) => el.remove());
+
+        let isFiltering = (activeFilter !== "all" || searchTerm !== "");
+        let dataToRender = isFiltering ? filteredData : filteredData.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+
+        const grid = document.createElement("div");
+        grid.className = "explore-grid page-content";
+        
+        if (isFiltering) {
+            grid.style.display = "grid"; 
+        } else {
+            grid.id = "page-" + currentPage;
+        }
+
+        dataToRender.forEach((gunung, index) => {
+          let namaFile = gunung.nama.replace(/\s+/g, "_");
+          let imgLokal = `./image/${namaFile}.jpeg`;
+          
+          // DI SINI LINK KE HALAMAN DETAIL-NYA DIPASANG
+          const cardHTML = `
+                      <div class="explore-card reveal visible">
+                          <img src="${imgLokal}" onerror="this.style.display='none';" alt="${gunung.nama}">
+                          <div class="explore-card-info">
+                              <div>
+                                  <h3>${gunung.nama}</h3>
+                                  <p><i class="fa-solid fa-mountain"></i> ${gunung.tinggi} mdpl</p>
+                                  <p><i class="fa-solid fa-location-dot"></i> ${gunung.prov}</p>
+                              </div>
+                              <a href="detail.html?gunung=${encodeURIComponent(gunung.nama)}&prov=${encodeURIComponent(gunung.prov)}&tinggi=${encodeURIComponent(gunung.tinggi)}" class="explore-arrow"><i class="fa-solid fa-arrow-right"></i></a>
+                          </div>
+                      </div>
+                  `;
+          grid.innerHTML += cardHTML;
+        });
+
+        // TAMBAHAN BIAR GAK SENDIRIAN DI KANAN
+        const remainder = dataToRender.length % 3;
+        if (remainder > 0) {
+          const emptyDivsNeeded = 3 - remainder;
+          for (let i = 0; i < emptyDivsNeeded; i++) {
+              const emptyDiv = document.createElement("div");
+              emptyDiv.className = "explore-card";
+              emptyDiv.style.visibility = "hidden"; 
+              grid.appendChild(emptyDiv);
+          }
+        }
+
+        mainSection.insertBefore(grid, pagination);
+      }
+
+      // 3. FUNGSI BIKIN PAGINATION
+      function renderPagination() {
+        const container = document.querySelector(".page-numbers");
+        container.innerHTML = "";
+
+        const totalPages = Math.ceil(filteredData.length / itemsPerPage) || 1;
+        const textInfo = document.getElementById("paginationText");
+
+        if (activeFilter !== "all" || searchTerm !== "") {
+          container.style.display = "none";
+          textInfo.textContent = `Showing all ${filteredData.length} mountains`;
+        } else {
+          container.style.display = "flex";
+          
+          for (let i = 1; i <= totalPages; i++) {
+            const btn = document.createElement("a");
+            btn.href = "javascript:void(0)";
+            btn.className = "page-btn" + (i === currentPage ? " active" : "");
+            btn.textContent = i;
+            btn.onclick = () => {
+              currentPage = i;
+              updateUI();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            };
+            container.appendChild(btn);
+          }
+
+          const nextBtn = document.createElement("a");
+          nextBtn.href = "javascript:void(0)";
+          nextBtn.className = "page-btn arrow-btn";
+          nextBtn.style.border = "1px solid rgba(255,255,255,0.2)";
+          nextBtn.innerHTML = '<i class="fa-solid fa-arrow-right"></i>';
+          nextBtn.onclick = () => {
+            if (currentPage < totalPages) {
+              currentPage++;
+              updateUI();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          };
+          container.appendChild(nextBtn);
+
+          const start = filteredData.length === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1;
+          const end = Math.min(currentPage * itemsPerPage, filteredData.length);
+          textInfo.textContent = `Showing ${start}-${end} of ${filteredData.length} mountains`;
+        }
+      }
+
+      // 4. FUNGSI UPDATE UI
+      function updateUI() {
+        renderGrid();
+        renderPagination();
+      }
+
+      // 5. LOGIKA SEARCH & FILTER
+      function applyFilter() {
+        filteredData = dataGunung.filter((gunung) => {
+          const matchSearch = gunung.nama.toLowerCase().includes(searchTerm.toLowerCase());
+          
+          let matchFilter = false;
+          if (activeFilter === "all") {
+            matchFilter = true;
+          } else if (activeFilter === "Bali") {
+            matchFilter = gunung.prov === "Bali" || gunung.prov === "NTB" || gunung.prov === "NTT";
+          } else {
+            matchFilter = gunung.prov === activeFilter;
+          }
+
+          return matchSearch && matchFilter;
+        });
+
+        currentPage = 1; 
+        updateUI();
+      }
+
+      // JALANKAN SAAT HALAMAN SELESAI LOAD
+      window.addEventListener("load", function () {
+        updateUI();
+
+        const searchInput = document.getElementById("searchInput");
+        searchInput.addEventListener("input", (e) => {
+          searchTerm = e.target.value;
+          applyFilter();
+        });
+
+        const filterPills = document.querySelectorAll(".pill");
+        filterPills.forEach((pill) => {
+          pill.addEventListener("click", (e) => {
+            e.preventDefault();
+            filterPills.forEach((p) => p.classList.remove("active"));
+            pill.classList.add("active");
+            activeFilter = pill.getAttribute("data-filter");
+            applyFilter();
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
