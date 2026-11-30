@@ -1,0 +1,457 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Gunung - Summitfund</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .detail-main {
+            padding: 10rem 4rem 4rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .detail-hero {
+            position: relative;
+            width: 100%;
+            height: 50vh;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+            background: #2e3827;
+            cursor: pointer;
+        }
+
+        .detail-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .detail-hero:hover img {
+            transform: scale(1.02);
+        }
+
+        .detail-hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 3rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+            pointer-events: none; 
+        }
+
+        .detail-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        .detail-hero p {
+            color: #ddd;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+        }
+
+        .detail-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .detail-text p {
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            text-align: justify;
+        }
+
+        /* --- GALERI FOTO --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #2e3827;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .info-card {
+            background: #3a4531;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            height: fit-content;
+            position: sticky;
+            top: 8rem;
+        }
+
+        .info-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 0.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .info-item span:first-child { color: #aaa; }
+        .info-item span:last-child { color: #fff; font-weight: 500; }
+
+        .btn-book {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: #E5C07B;
+            color: #2E3827;
+            text-decoration: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 2rem;
+            transition: background 0.3s;
+        }
+
+        .btn-book:hover { background: #d4af37; }
+
+        /* --- LIGHTBOX MODAL --- */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox.active img {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 3rem;
+            color: #fff;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .lightbox-close:hover { color: #E5C07B; }
+
+        @media (max-width: 1024px) {
+            .detail-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .detail-main { padding: 8rem 2rem 3rem; }
+            .detail-hero h1 { font-size: 3rem; }
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+            .info-card { position: static; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar scrolled">
+        <a href="index.html" class="logo">Summitfund.</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="explore.html">Explore</a></li>
+            <li><a href="about.html">About</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- MAIN DETAIL -->
+    <main class="detail-main">
+        
+        <!-- Hero Image -->
+        <div class="detail-hero" onclick="openLightbox(this.querySelector('img').src)">
+            <img id="heroImg" src="" alt="Mountain">
+            <div class="detail-hero-overlay">
+                <h1 id="heroTitle">Nama Gunung</h1>
+                <p><i class="fa-solid fa-location-dot"></i> <span id="heroProv">Provinsi</span></p>
+            </div>
+        </div>
+
+        <!-- Konten & Sidebar -->
+        <div class="detail-grid">
+            <div class="detail-text">
+                <h2 id="subJudul">Menjelajahi Keanggunan Gunung Ini</h2>
+                
+                <p id="paragraf1">Memuat cerita...</p>
+                <p id="paragraf2">Memuat cerita...</p>
+                <p id="paragraf3">Memuat cerita...</p>
+
+                <!-- GALERI FOTO -->
+                <h2 style="margin-top: 3rem;">Galeri Pendakian</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                        <img id="galeri1" src="" alt="Gallery 1">
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                        <img id="galeri2" src="" alt="Gallery 2">
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+                        <img id="galeri3" src="" alt="Gallery 3">
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>Informasi Pendakian</h3>
+                <div class="info-item">
+                    <span>Ketinggian</span>
+                    <span id="infoTinggi">- mdpl</span>
+                </div>
+                <div class="info-item">
+                    <span>Lokasi</span>
+                    <span id="infoProv">-</span>
+                </div>
+                <div class="info-item">
+                    <span>Tingkat Kesulitan</span>
+                    <span id="infoKesulitan">Menengah</span>
+                </div>
+                <div class="info-item">
+                    <span>Estimasi Waktu</span>
+                    <span id="infoWaktu">2-3 Hari</span>
+                </div>
+                
+                <!-- TOMBOL INSTAGRAM -->
+                <a href="https://www.instagram.com/sunrisetrip_?xtok=MXBxZ3pzejF6ZWhvbA==" target="_blank" class="btn-book">Pesan Guide Sekarang</a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- LIGHTBOX MODAL -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightboxImg" src="" alt="Zoomed Image" onclick="event.stopPropagation()">
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <a href="index.html" class="logo">Summitfund.</a>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="explore.html">Explore</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <div class="socials">
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Summitfund. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- SCRIPT LIGHTBOX & DATA OTOMATIS -->
+    <script>
+        // --- FUNGSI LIGHTBOX ---
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            lightboxImg.src = src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // --- AMBIL DATA DARI URL ---
+        window.addEventListener('load', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const customId = urlParams.get('customId');
+            let customData = null;
+            if (customId) { try { customData = JSON.parse(localStorage.getItem('summitfund-featured-destinations') || '[]').find(item => item.id === customId) || null; } catch { customData = null; } }
+            const namaGunung = urlParams.get('gunung') || customData?.name;
+            const provinsi = urlParams.get('prov') || customData?.location || 'Indonesia';
+            const tinggi = urlParams.get('tinggi') || customData?.height;
+            const namaUtama = (namaGunung || '').replace(/^Mount\s+/i, '').trim();
+
+            if (namaGunung) {
+                // 1. Set Judul & Lokasi
+                document.getElementById('heroTitle').innerText = namaGunung;
+                document.getElementById('heroProv').innerText = provinsi;
+                document.getElementById('infoProv').innerText = provinsi;
+                
+                if(tinggi) document.getElementById('infoTinggi').innerText = tinggi.replace(/\s*(m|mdpl)$/i, '') + ' mdpl';
+
+                // 2. Set Gambar Otomatis (Hero + Galeri)
+                let namaFile = namaGunung.replace(/\s+/g, "_");
+                
+                let imgElement = document.getElementById('heroImg');
+                imgElement.src = urlParams.get('foto') || customData?.image || `./image/${namaFile}.jpeg`;
+
+                let galeri1 = document.getElementById('galeri1');
+                let galeri2 = document.getElementById('galeri2');
+                let galeri3 = document.getElementById('galeri3');
+
+                galeri1.src = customData?.image || `./image/${namaFile}_1.jpeg`;
+                galeri2.src = `./image/${namaFile}_2.jpeg`;
+                galeri3.src = `./image/${namaFile}_3.jpeg`;
+
+                // Logika Fallback: Kalau gambar lokal gagal load, ganti gambar internet
+                let fallbackUrl = 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1500&auto=format&fit=crop';
+                
+                [imgElement, galeri1, galeri2, galeri3].forEach(img => {
+                    img.onerror = function() {
+                        this.onerror = null; 
+                        // Kalau foto utama gagal, pakai foto fallback
+                        if(this.id === 'heroImg' || this.id === 'galeri1') {
+                            this.src = fallbackUrl;
+                        } else {
+                            // Kalau galeri 2/3 gagal, pakai foto tambahan random dari internet
+                            this.src = `https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=600&auto=format&fit=crop`;
+                        }
+                    };
+                });
+
+                // 3. KISAH UNIK PER GUNUNG
+                let p1 = "";
+                let p2 = "";
+                let p3 = "";
+                let subJudul = `Menjelajahi Keanggunan ${namaGunung}`;
+
+                if (namaUtama === "Bromo") {
+                    subJudul = "Menyapa Fajar di Lautan Pasir";
+                    document.getElementById('infoKesulitan').innerText = "Mudah";
+                    document.getElementById('infoWaktu').innerText = "1-2 Hari";
+                    p1 = `Gunung Bromo bukan sekadar gunung; ia adalah ikon Jawa Timur yang telah mendunia. Terkenal dengan kawahnya yang menganga lebar dan lautan pasir yang luas, Bromo menawarkan pemandangan surealis yang seolah bukan berasal dari bumi. Berdiri di Penanjakan saat matahari terbit, Anda akan disuguhi panorama magis di mana kabut tipis menyelimuti kaki gunung, menciptakan ilusi seolah Bromo sedang melayang di atas awan.`;
+                    p2 = `Pendakian ke Bromo sangat bersahabat bagi pemula. Anda bisa menyewa kuda atau jeep 4x4 untuk menembus lautan pasir. Udara di sini dingin dan berdebu, jadi masker dan jaket tebal adalah teman wajib. Jangan lupa untuk mendaki 250 anak tangga menuju bibir kawahnya. Bau belerang akan menyambut, namun rasa takjub saat melihat kepulan asap dari perut bumi akan membayar semua usaha Anda.`;
+                    p3 = `Bagi suku Tengger, Bromo adalah tempat suci. Setiap tahun, mereka menggelar upacara Yadnya Kasada dengan melemparkan sesajen ke kawah. Menghormati budaya lokal dan menjaga kebersihan lautan pasir adalah kunci utama. Jadi, kapan Anda ingin merasakan sensasi berjalan di atas lautan pasir dan menyaksikan kemegahan alam yang luar biasa ini?`;
+                } 
+                else if (namaUtama === "Rinjani") {
+                    subJudul = "Menaklukkan Raksasa Lombok";
+                    document.getElementById('infoKesulitan').innerText = "Sangat Sulit";
+                    document.getElementById('infoWaktu').innerText = "3-4 Hari";
+                    p1 = `Gunung Rinjani adalah impian bagi setiap pendaki sejati. Berdiri megah di Lombok, Nusa Tenggara Barat, Rinjani tidak hanya menawarkan puncak, tetapi juga sebuah mahakarya alam yang bernama Danau Segara Anak. Perjalanan menuju puncak adalah ujian ketangguhan fisik dan mental, melewati savana yang terik dan hutan tropis yang rimbun.`;
+                    p2 = `Salah satu momen paling epik adalah mendaki ke Plawangan Sembalun. Dari sini, Anda bisa melihat siluet Gunung Agung di Bali saat langit mulai terang. Danau Segara Anak, yang berwarna biru kehijauan, terlihat begitu tenang di tengah kawah raksasa. Banyak pendaki yang memilih untuk turun dan berendam di air panas alami (Aik Kalak) di tepi danau untuk mengobati pegal-pegal setelah perjalanan panjang.`;
+                    p3 = `Rinjani mengajarkan kita tentang batas kemampuan diri dan keindahan yang tak ternilai. Namun, medannya yang ekstrem menuntut persiapan fisik berbulan-bulan, logistik yang matang, dan pemandu lokal yang berpengalaman. Jika Anda siap dengan tantangannya, Rinjani akan memberikan salah satu pengalaman pendakian paling tak terlupakan di Asia Tenggara.`;
+                }
+                else if (namaUtama === "Semeru") {
+                    subJudul = "Atap Tertinggi Tanah Jawa";
+                    document.getElementById('infoKesulitan').innerText = "Sulit";
+                    document.getElementById('infoWaktu').innerText = "3-4 Hari";
+                    p1 = `Mahameru. Nama yang begitu megah untuk gunung tertinggi di Pulau Jawa ini. Gunung Semeru selalu menyimpan daya tarik mistis dan tantangan tersendiri. Terletak di Taman Nasional Bromo Tengger Semeru, perjalanan menuju puncaknya dimulai dari Ranu Pani, melewati bukit-bukit bernama Ranu Kumbolo yang memesona, sebelum akhirnya tiba di Kalimati (kamp terakhir).`;
+                    p2 = `Puncak sebenarnya dari Semeru adalah Mahameru, namun letusan kawah Jonggring Saloko seringkali membatasi akses pendaki. Meski begitu, perjalanan menembus pasir dan kerikil terjal (tanjakan cinta) di tengah malam untuk mencapai puncak adalah ujian sejati. Jika cuaca mendukung, Anda akan disuguhi pemandangan kepulan asap kawah yang mengeluarkan lava pijar, sebuah pertunjukan alam yang mengingatkan kita akan kedahsyatan Sang Pencipta.`;
+                    p3 = `Mendaki Semeru bukan untuk yang lemah hati. Suhu yang bisa mencapai titik beku, angin kencang, dan jalur yang menanjak tajam menuntut fisik prima. Namun, keindahan Ranu Kumbolo di pagi hari dan rasa bangga berdiri di puncak tertinggi Jawa adalah hadiah yang tiada tara. Ingatlah, alam adalah guru terbaik bagi mereka yang mau mendengarkannya.`;
+                }
+                else if (namaUtama === "Merbabu") {
+                    subJudul = "Jalur Sabana dan Panorama Jawa Tengah";
+                    document.getElementById('infoKesulitan').innerText = "Menengah";
+                    document.getElementById('infoWaktu').innerText = "2-3 Hari";
+                    p1 = "Gunung Merbabu di Jawa Tengah dikenal dengan jalur hutan pegunungan dan padang sabananya. Dari kawasan puncak, pendaki dapat menikmati panorama beberapa gunung di sekitarnya saat cuaca cerah.";
+                    p2 = "Jalur Selo, Suwanting, dan Wekas memiliki karakter serta durasi berbeda. Pilih jalur sesuai kondisi fisik dan cek aturan serta status operasional resmi sebelum berangkat.";
+                    p3 = "Siapkan air dan perlengkapan menghadapi perubahan cuaca. Ikuti arahan petugas, jangan keluar dari jalur, dan bawa kembali semua sampah.";
+                }
+
+                else {
+                    p1 = `Mendaki Gunung ${namaGunung} bukan sekadar aktivitas fisik, melainkan sebuah perjalanan spiritual yang mengajak jiwa untuk menyatu dengan alam. Terletak megah di tanah ${provinsi}, gunung ini telah menjadi saksi bisu ribuan kisah para penjelajah yang mendambakan ketenangan di atas awan. Bagi banyak orang, puncak ${namaGunung} adalah simbol dari tekad yang tak tergoyahkanâ€”sebuah pengingat bahwa untuk mencapai hal yang luar biasa, kita harus melewati tanjakan yang menantang.`;
+                    p2 = `Sepanjang perjalanan menuju puncak, Anda akan disuguhi lanskap yang berganti-ganti bak lukisan alam. Mulai dari rimbunnya hutan tropis yang menyegarkan mata, udara pegunungan yang menusuk tulang namun bersih, hingga hamparan sabana yang seolah tak berujung. Di ketinggian ${tinggi ? tinggi + ' meter di atas permukaan laut' : 'tertentu'}, Anda akan merasakan sensasi seolah berjalan di atas lantai langit. Saat malam tiba, taburan bintang tanpa polusi cahaya akan menjadi teman setia, sebelum akhirnya disambut oleh kemegahan matahari terbit (sunrise) yang magis.`;
+                    p3 = `Namun, keindahan Gunung ${namaGunung} harus dibayar dengan persiapan yang matang. Rute pendakian yang menantang menuntut kondisi fisik yang prima dan mental yang kuat. Pastikan Anda membawa perlengkapan yang sesuai, menghormati adat istiadat setempat, dan selalu menjaga kebersihan dengan tidak meninggalkan sampah. Sebab, menjaga kelestarian alam adalah cara kita berterima kasih kepada Sang Pencipta. Sudah siapkah Anda menaklukkan puncak ${namaGunung}?`;
+                }
+
+                document.getElementById('subJudul').innerText = subJudul;
+                document.getElementById('paragraf1').innerText = p1;
+                document.getElementById('paragraf2').innerText = p2;
+                document.getElementById('paragraf3').innerText = p3;
+                if (customData?.description) {
+                    document.getElementById('subJudul').innerText = `Tentang ${namaGunung}`;
+                    document.getElementById('paragraf1').innerText = customData.description;
+                    document.getElementById('paragraf2').innerText = `Lokasi: ${provinsi}. Ketinggian: ${tinggi || 'belum dicantumkan'}.`;
+                    document.getElementById('paragraf3').innerText = 'Periksa kondisi jalur dan aturan pengelola sebelum mendaki. Jaga keselamatan, hormati warga setempat, dan bawa kembali sampah Anda.';
+                }
+
+            } else {
+                document.getElementById('heroTitle').innerText = 'Gunung Tidak Ditemukan';
+                document.getElementById('paragraf1').innerText = 'Silakan kembali ke halaman Explore untuk memilih gunung.';
+                document.getElementById('paragraf2').innerText = '';
+                document.getElementById('paragraf3').innerText = '';
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+

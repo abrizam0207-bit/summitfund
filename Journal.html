@@ -1,0 +1,949 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mountain Journal - Summitfund</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      /* --- TOMBOL KEMBALI (PENGGANTI NAVBAR) --- */
+      .back-home-btn {
+        position: absolute;
+        top: 2rem;
+        left: 4rem;
+        color: #fff;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+        z-index: 10;
+        transition: color 0.3s;
+      }
+      .back-home-btn:hover {
+        color: #e5c07b;
+      }
+
+      /* --- JOURNAL HERO --- */
+      .journal-hero {
+        position: relative;
+        width: 100%;
+        height: 40vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .journal-hero-bg {
+        position: absolute;
+        inset: 0;
+        background: url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2000&auto=format&fit=crop")
+          center/cover;
+        z-index: -2;
+        filter: brightness(0.3);
+      }
+
+      .journal-hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 4.5rem;
+        color: #fff;
+        margin-bottom: 1rem;
+        font-weight: 400;
+      }
+
+      .journal-hero p {
+        color: #ddd;
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* --- MAIN CONTAINER --- */
+      .journal-main {
+        padding: 0 4rem 5rem;
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+
+      /* --- FILTER KATEGORI --- */
+      .journal-filters {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 4rem;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #ccc;
+        padding: 0.6rem 1.5rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-family: "Inter", sans-serif;
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: #e5c07b;
+        color: #2e3827;
+        border-color: #e5c07b;
+        font-weight: 600;
+      }
+
+      /* --- FEATURED ARTICLE --- */
+      .featured-article {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 3rem;
+        margin-bottom: 4rem;
+        background: #3a4531;
+        border-radius: 16px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.3s;
+      }
+
+      .featured-article:hover {
+        transform: translateY(-5px);
+      }
+
+      .featured-img {
+        width: 100%;
+        height: 100%;
+        min-height: 400px;
+        object-fit: cover;
+      }
+
+      .featured-content {
+        padding: 3rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .featured-content .category {
+        color: #e5c07b;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        display: block;
+      }
+
+      .featured-content h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 2.8rem;
+        color: #fff;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+        font-weight: 400;
+      }
+
+      .featured-content p {
+        color: #ccc;
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+      }
+
+      .read-more {
+        color: #fff;
+        font-weight: 500;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: gap 0.3s;
+      }
+
+      .featured-article:hover .read-more {
+        gap: 1rem;
+        color: #e5c07b;
+      }
+
+      /* --- GRID ARTIKEL --- */
+      .journal-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+
+      .journal-card {
+        background: #3a4531;
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.3s;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .journal-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .journal-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+      }
+
+      .journal-content {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+      }
+
+      .journal-content .category {
+        font-size: 0.75rem;
+        color: #e5c07b;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.5rem;
+        display: block;
+        font-weight: 600;
+      }
+
+      .journal-content h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.3rem;
+        color: #fff;
+        margin-bottom: 0.8rem;
+        font-weight: 400;
+        line-height: 1.3;
+      }
+
+      .journal-content p {
+        color: #aaa;
+        font-size: 0.85rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+        flex-grow: 1;
+      }
+
+      .journal-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.75rem;
+        color: #888;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 1rem;
+      }
+
+      /* =========================================
+           BAGIAN HALAMAN BACA ARTIKEL (DISEMBUNYIIN)
+        ========================================= */
+      #article-reader {
+        display: none;
+        padding: 10rem 2rem 4rem;
+        max-width: 800px;
+        margin: 0 auto;
+        animation: fadeIn 0.5s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .article-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+      .article-category-read {
+        color: #e5c07b;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 600;
+        display: block;
+        margin-bottom: 1rem;
+      }
+      .article-title-read {
+        font-family: "Playfair Display", serif;
+        font-size: 3.5rem;
+        color: #fff;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+        font-weight: 400;
+      }
+      .article-meta-read {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1.5rem;
+        color: #aaa;
+        font-size: 0.9rem;
+      }
+
+      .article-hero-img-read {
+        width: 100%;
+        height: 500px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 3rem;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      .article-content-read p {
+        color: #ddd;
+        font-size: 1.15rem;
+        line-height: 1.9;
+        margin-bottom: 1.8rem;
+        font-weight: 300;
+      }
+      .article-content-read p:first-of-type::first-letter {
+        font-family: "Playfair Display", serif;
+        float: left;
+        font-size: 4.5rem;
+        line-height: 0.8;
+        padding-right: 0.5rem;
+        padding-top: 0.5rem;
+        color: #e5c07b;
+        font-weight: 700;
+      }
+      .article-content-read h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        color: #fff;
+        margin: 3rem 0 1.2rem;
+        font-weight: 400;
+      }
+      .article-content-read blockquote {
+        border-left: 4px solid #e5c07b;
+        padding: 1rem 0 1rem 2rem;
+        font-style: italic;
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        color: #fff;
+        margin: 2.5rem 0;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 0 8px 8px 0;
+      }
+
+      /* Tombol Bawah (Kembali ke Journal) */
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #e5c07b;
+        text-decoration: none;
+        font-weight: 500;
+        margin-bottom: 2rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        background: rgba(229, 192, 123, 0.1); /* Kasih background transparan */
+        border: 1px solid rgba(229, 192, 123, 0.3); /* Kasih border */
+        padding: 0.6rem 1.2rem; /* Kasih jarak dalem biar kayak tombol */
+        border-radius: 50px; /* Bikin ujungnya bulat */
+        font-family: inherit;
+        font-size: 0.9rem;
+      }
+
+      .back-btn:hover {
+        gap: 0.8rem;
+        background: #e5c07b; /* Pas di-hover jadi warna solid */
+        color: #2e3827;
+      }
+
+      /* BONUS: Bikin Tombol Atas (Kembali ke Home) agak beda */
+      .back-home-btn {
+        position: absolute;
+        top: 2rem;
+        left: 4rem;
+        color: #fff;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+        z-index: 10;
+        transition: color 0.3s;
+        opacity: 0.8; /* Bikin agak transparan biar gak terlalu dominan */
+      }
+
+      .back-home-btn:hover {
+        color: #e5c07b;
+        opacity: 1;
+      }
+
+      @media (max-width: 1024px) {
+        .featured-article {
+          grid-template-columns: 1fr;
+        }
+        .featured-img {
+          min-height: 300px;
+        }
+        .journal-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .journal-hero h1 {
+          font-size: 3.5rem;
+        }
+        .back-home-btn {
+          left: 2rem;
+        }
+      }
+      @media (max-width: 768px) {
+        .journal-grid {
+          grid-template-columns: 1fr;
+        }
+        .journal-main {
+          padding: 0 2rem 3rem;
+        }
+        .journal-hero h1 {
+          font-size: 2.5rem;
+        }
+        .featured-content {
+          padding: 2rem;
+        }
+        .featured-content h2 {
+          font-size: 2rem;
+        }
+
+        #article-reader {
+          padding: 8rem 1.5rem 3rem;
+        }
+        .article-title-read {
+          font-size: 2.2rem;
+        }
+        .article-hero-img-read {
+          height: 300px;
+        }
+        .article-content-read p {
+          font-size: 1rem;
+        }
+        .article-content-read blockquote {
+          font-size: 1.3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TOMBOL KEMBALI (Gantiin Navbar) -->
+    <a href="index.html" class="back-home-btn"
+      ><i class="fa-solid fa-arrow-left"></i> Kembali ke Home</a
+    >
+
+    <!-- =========================================
+         BAGIAN 1: HALAMAN DAFTAR ARTIKEL
+    ========================================= -->
+    <div id="journal-list">
+      <header class="journal-hero">
+        <div class="journal-hero-bg"></div>
+        <div class="container">
+          <h1 class="reveal">Mountain Journal</h1>
+          <p class="reveal">
+            Kumpulan cerita, tips, dan panduan untuk menemani setiap langkah
+            pendakianmu.
+          </p>
+        </div>
+      </header>
+
+      <main class="journal-main">
+        <div class="journal-filters reveal">
+          <button
+            class="filter-btn active"
+            onclick="filterArticles('all', this)"
+          >
+            Semua Artikel
+          </button>
+          <button class="filter-btn" onclick="filterArticles('tips', this)">
+            Tips & Trik
+          </button>
+          <button class="filter-btn" onclick="filterArticles('gear', this)">
+            Gear Review
+          </button>
+          <button class="filter-btn" onclick="filterArticles('story', this)">
+            Cerita Pendaki
+          </button>
+        </div>
+
+        <div class="featured-article reveal" onclick="openArticle(4)">
+          <img
+            src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1000&auto=format&fit=crop"
+            alt="Featured"
+            class="featured-img"
+          />
+          <div class="featured-content">
+            <span class="category">Cerita Pendaki</span>
+            <h2>
+              Mengejar Meteor di Puncak Rinjani: Sebuah Perjalanan Spiritual
+            </h2>
+            <p>
+              Perjalanan 3 hari 2 malam yang menguras fisik, namun membayar
+              semuanya dengan pemandangan galaksi Bima Sakti yang begitu jelas
+              di atas Danau Segara Anak...
+            </p>
+            <span class="read-more"
+              >Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i
+            ></span>
+          </div>
+        </div>
+
+        <div class="journal-grid" id="articleGrid">
+          <!-- Konten bakal di-render JS -->
+        </div>
+      </main>
+    </div>
+
+    <!-- =========================================
+         BAGIAN 2: HALAMAN BACA ARTIKEL
+    ========================================= -->
+    <div id="article-reader">
+      <!-- Tombol kembali di dalam artikel -->
+      <a class="back-btn" onclick="closeArticle()"
+        ><i class="fa-solid fa-arrow-left"></i> Kembali ke Journal</a
+      >
+
+      <div class="article-header">
+        <span id="readCategory" class="article-category-read">Kategori</span>
+        <h1 id="readTitle" class="article-title-read">Judul Artikel</h1>
+
+        <div class="article-meta-read">
+          <span><i class="fa-regular fa-user"></i> Tim Summitfund</span>
+          <span
+            ><i class="fa-regular fa-calendar"></i>
+            <span id="readDate">Tanggal</span></span
+          >
+          <span
+            ><i class="fa-regular fa-clock"></i>
+            <span id="readTime">Waktu</span></span
+          >
+        </div>
+      </div>
+
+      <img
+        id="readImg"
+        src=""
+        alt="Article Image"
+        class="article-hero-img-read"
+      />
+
+      <div class="article-content-read" id="readBody">
+        <!-- Konten diisi JS -->
+      </div>
+    </div>
+
+    <!-- FOOTER (Opsional, biar tetep ada identitas web) -->
+    <footer class="footer" style="margin-top: 5rem">
+      <div class="footer-content" style="justify-content: center">
+        <a href="index.html" class="logo">Summitfund.</a>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Summitfund. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- SCRIPT DATA ARTIKEL & LOGIKA -->
+    <script>
+      const articlesData = {
+        // ... (DATA 1-9 LENGKAP DARI SEBELUMNYA) ...
+        1: {
+          title: "Tips Pendakian untuk Pemula",
+          category: "Tips & Trik",
+          catId: "tips",
+          date: "12 Nov 2026",
+          time: "5 min read",
+          img: "https://images.unsplash.com/photo-1501555088652-021faa106b9b?q=80&w=800&auto=format&fit=crop",
+          desc: "Persiapan sederhana namun krusial agar perjalanan pertamamu berjalan aman dan menyenangkan.",
+          body: `<p>Mendaki gunung untuk pertama kali bisa menjadi pengalaman yang mendebarkan sekaligus menakutkan. Banyak pemula yang merasa ragu karena takut tidak mampu atau tidak siap. Padahal, dengan persiapan yang tepat, siapa pun bisa menikmati keindahan puncak gunung.</p><h3>1. Pilih Gunung yang Sesuai Kemampuan</h3><p>Jangan langsung memilih gunung dengan tingkat kesulitan tinggi seperti Rinjani atau Semeru. Mulailah dengan gunung yang ramah pemula seperti Gunung Prau, Gunung Papandayan, atau Gunung Bromo. Kenali medannya dan pastikan jalurnya sudah jelas.</p><h3>2. Latihan Fisik Sebelumnya</h3><p>Jangan pernah meremehkan fisik. Mulailah berolahraga ringan seperti jogging atau bersepeda minimal 2 minggu sebelum pendakian. Latih stamina dan kekuatan kaki karena kamu akan banyak berjalan menanjak dengan beban di punggung.</p><blockquote>"Pendakian yang sukses dimulai jauh sebelum kamu menginjakkan kaki di jalur."</blockquote><h3>3. Bawa Perlengkapan yang Tepat</h3><p>Bukan tentang membawa barang sebanyak mungkin, tapi membawa barang yang tepat. Pastikan kamu memiliki jaket anti angin, sleeping bag, headlamp, dan logistik yang cukup. Jangan ragu untuk meminjam atau menyewa perlengkapan jika belum punya.</p><p>Ingatlah, puncak gunung bukanlah garis akhir, melainkan awal dari rasa syukur yang lebih dalam terhadap alam dan diri sendiri. Selamat mendaki!</p>`,
+        },
+        2: {
+          title: "Perlengkapan Wajib Mendaki",
+          category: "Gear Review",
+          catId: "gear",
+          date: "10 Nov 2026",
+          time: "7 min read",
+          img: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=800&auto=format&fit=crop",
+          desc: "Jangan sampai ada yang tertinggal! Ini daftar barang esensial yang wajib ada di tas carrier-mu.",
+          body: `<p>Mendaki tanpa persiapan perlengkapan yang matang ibarat perang tanpa senjata. Cuaca di gunung sangat tidak menentu, dan suhu bisa turun drastis di malam hari. Berikut adalah daftar perlengkapan esensial yang wajib kamu bawa.</p><h3>1. Carrier dan Daypack</h3><p>Carrier dengan kapasitas 40-60 liter cocok untuk pendakian 2-3 hari. Pastikan carrier nyaman dipakai, memiliki sabuk pinggang yang empuk, dan bisa menyalurkan beban dengan baik ke pinggul.</p><h3>2. Pakaian Berlapis (Layering)</h3><p>Gunakan sistem layering: Baselayer (menyerap keringat), Midlayer (menghangatkan seperti fleece), dan Outer layer (melindungi dari angin dan hujan seperti jaket gore-tex). Hindari pakaian berbahan katun karena sulit kering.</p><blockquote>"Berat tasmu adalah tanggung jawabmu. Bawalah apa yang benar-benar kamu butuhkan, bukan apa yang kamu inginkan."</blockquote><p>Selalu cek kondisi perlengkapan sebelum berangkat. Jika ada yang rusak atau kurang, segera perbaiki atau ganti. Keselamatanmu ada di tanganmu sendiri.</p>`,
+        },
+        3: {
+          title: "Menjaga Kelestarian Alam",
+          category: "Eco-Travel",
+          catId: "tips",
+          date: "08 Nov 2026",
+          time: "4 min read",
+          img: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=800&auto=format&fit=crop",
+          desc: "Langkah kecil dari kita sebagai pendaki untuk memastikan gunung tetap indah bagi generasi mendatang.",
+          body: `<p>Keindahan alam Indonesia adalah anugerah yang tak ternilai harganya. Namun, seiring meningkatnya popularitas wisata alam, sampah dan kerusakan lingkungan di gunung-gunung pun semakin mengkhawatirkan. Sebagai pendaki, kita memiliki tanggung jawab moral untuk melestarikan alam.</p><h3>Prinsip Leave No Trace (LNT)</h3><p>LNT adalah prinsip dasar dalam beraktivitas di alam bebas. Intinya adalah: tinggalkan tempat yang kamu kunjungi persis seperti saat kamu datang. Bawa kembali semua sampahmu, bahkan sampah organik sekalipun seperti kulit buah, karena akan merusak estetika dan ekosistem asli.</p><h3>Jangan Ambil Apa Pun Selain Foto</h3><p>Seringkali pendaki tergoda untuk mengambil bunga edelweis atau batu sebagai suvenir. Ini sangat dilarang. Biarkan flora dan fauna tumbuh di habitat aslinya. Cukup abadikan keindahannya lewat kamera.</p><blockquote>"Alam tidak butuh kita, tapi kita butuh alam. Jaga ia tetap lestari."</blockquote><p>Mari menjadi pendaki yang cerdas dan peduli. Dengan menjaga kelestarian gunung, kita memastikan bahwa generasi mendatang juga bisa merasakan keindahan dan kegagahan puncak-puncak Indonesia.</p>`,
+        },
+        4: {
+          title:
+            "Mengejar Meteor di Puncak Rinjani: Sebuah Perjalanan Spiritual",
+          category: "Cerita Pendaki",
+          catId: "story",
+          date: "15 Nov 2026",
+          time: "8 min read",
+          img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1500&auto=format&fit=crop",
+          desc: "Perjalanan 3 hari 2 malam yang menguras fisik, namun membayar semuanya dengan pemandangan galaksi Bima Sakti yang begitu jelas di atas Danau Segara Anak...",
+          body: `<p>Ada sesuatu yang magis tentang Rinjani. Gunung yang berdiri megah di Lombok ini bukan hanya tentang mencapai puncak setinggi 3.726 mdpl, tapi tentang perjalanan itu sendiri. Saya memulai pendakian ini dengan modal nekat dan tekad baja.</p><h3>Hari Pertama: Menembus Savana</h3><p>Jalur Sembalun menyambut kami dengan tanjakan terjal yang tak ada ampun. Savana yang terik membuat dehidrasi mengintai. Namun, di tengah perjalanan, kami disuguhi pemandangan bukit-bukit berwarna keemasan yang memanjakan mata. Kami tiba di Plawangan Sembalun saat senja, mendirikan tenda di bibir kawah yang curam.</p><blockquote>"Di atas awan, semua masalah di dunia terasa begitu kecil."</blockquote><h3>Malam yang Tak Terlupakan</h3><p>Ketika langit mulai gelap, Rinjani menunjukkan tariannya. Taburan bintang tanpa polusi cahaya terlihat begitu jelas. Kami duduk di bibir kawah, ditemani secangkir kopi hangat. Tiba-tiba, sebuah garis cahaya melintas cepat di angkasaâ€”meteor! Malam itu, kami menghabiskan berjam-jam menikmati hujan meteor sambil menatap Danau Segara Anak yang berkilau di bawah sinar bulan.</p><h3>Pelajaran dari Rinjani</h3><p>Rinjani mengajarkan saya arti kesabaran dan ketangguhan. Medan yang menantang, cuaca yang berubah-ubah, dan kelelahan fisik hanyalah beberapa rintangan kecil untuk bisa menyaksikan kemegahan alamnya. Perjalanan ini bukan tentang mengalahkan gunung, melainkan tentang mengalahkan batas diri sendiri.</p>`,
+        },
+        5: {
+          title: "Review Tas Carrier 60L",
+          category: "Gear Review",
+          catId: "gear",
+          date: "05 Nov 2026",
+          time: "6 min read",
+          img: "https://images.unsplash.com/photo-1622260614153-03223fb72052?q=80&w=800&auto=format&fit=crop",
+          desc: "Kami menguji 3 carrier ternama untuk melihat mana yang paling nyaman dan tahan lama.",
+          body: `<p>Memilih carrier yang tepat adalah investasi jangka panjang. Kami menguji tiga merek carrier 60L terpopuler di kalangan pendaki Indonesia: Konspirasi, Arei, dan Eiger. Mana yang paling nyaman?</p><h3>1. Konspirasi 60L</h3><p>Carrier lokal ini menawarkan harga yang sangat bersahabat dengan fitur yang lengkap. Bahan tebal dan jahitan rapi. Namun, busa pada sabuk pinggang sedikit kurang empuk untuk beban di atas 15 kg.</p><h3>2. Arei 60L</h3><p>Desainnya modern dan ringan. Sistem ventilasi di punggung sangat baik, membuat punggung tidak terlalu gerah saat pendakian siang hari. Harganya sedikit di atas Konspirasi, tapi sebanding dengan kenyamanannya.</p><blockquote>"Carrier terbaik adalah yang paling nyaman di punggungmu, bukan yang paling mahal."</blockquote><h3>3. Eiger 60L</h3><p>Ini adalah pilihan premium. Materialnya sangat kuat dan tahan air. Banyak kompartemen yang memudahkan pengorganisasian barang. Cocok untuk pendakian ekspedisi jangka panjang. Harganya memang paling mahal, tapi awet bertahun-tahun.</p><p>Kesimpulannya: sesuaikan dengan budget dan kebutuhanmu. Jangan ragu untuk mencoba memakainya di toko sebelum membeli.</p>`,
+        },
+        6: {
+          title:
+            "Pesan Terakhir Jenazah: 14 Tahun Tragedi Jatuhnya Pesawat Sukhoi di Gunung Salak",
+          category: "Cerita Pendaki",
+          catId: "story",
+          date: "28 Okt 2026",
+          time: "7 min read",
+          // Gambar disesuaikan dengan tema tragedi/pegunungan
+          img: "horor.image/salak-horor.jpeg",
+          desc: "Kisah perjuangan para relawan dan kesaksian di balik tragedi jatuhnya pesawat Sukhoi Superjet 100 di Gunung Salak.",
+          body: `
+            <p><strong>Gunung Salak, Bogor, Jawa Barat</strong> â€” Empat belas tahun telah berlalu sejak tragedi jatuhnya pesawat Sukhoi Superjet 100 di kawasan Gunung Salak. Peristiwa yang terjadi pada 9 Mei 2012 tersebut menjadi salah satu kecelakaan penerbangan yang meninggalkan duka mendalam bagi Indonesia.</p>
+            
+            <p>Di balik tragedi tersebut, terdapat kisah perjuangan para relawan yang terlibat dalam proses pencarian dan evakuasi korban. Mereka harus menghadapi medan pegunungan yang sulit, kondisi alam yang tidak menentu, serta pengalaman emosional yang tidak mudah dilupakan.</p>
+
+            <h3>Tragedi Sukhoi Superjet 100 di Gunung Salak</h3>
+            <p>Pada 9 Mei 2012, pesawat Sukhoi Superjet 100 mengalami kecelakaan saat melakukan penerbangan demonstrasi atau <em>joy flight</em> di wilayah Gunung Salak, Bogor, Jawa Barat.</p>
+            
+            <p>Pesawat tersebut hilang kontak setelah mengudara sekitar 30 menit. Tidak lama kemudian, lokasi kecelakaan berhasil ditemukan di kawasan pegunungan dengan kondisi medan yang sangat sulit dijangkau.</p>
+            
+            <p>Peristiwa tersebut menewaskan seluruh 45 orang yang berada di dalam pesawat. Kabar kecelakaan ini menjadi perhatian besar masyarakat Indonesia maupun dunia internasional.</p>
+
+            <h3>Perjuangan Relawan dalam Proses Evakuasi</h3>
+            <p>Setelah lokasi jatuhnya pesawat ditemukan, operasi pencarian dan evakuasi segera dilakukan dengan melibatkan berbagai unsur penyelamat, termasuk Basarnas, TNI, Polri, dan para relawan.</p>
+            
+            <p>Proses evakuasi bukanlah pekerjaan yang mudah. Lokasi kecelakaan berada di kawasan tebing dan hutan pegunungan dengan akses yang terbatas. Kondisi cuaca yang berubah-ubah juga menjadi tantangan tersendiri bagi tim penyelamat.</p>
+            
+            <p>Para relawan harus bekerja sama untuk menjangkau lokasi kejadian dan membantu proses evakuasi korban. Di balik tugas kemanusiaan tersebut, terdapat perjuangan fisik dan mental yang membutuhkan keberanian, ketahanan, serta kepedulian terhadap sesama.</p>
+
+            <h3>Kesaksian Relawan Setelah 14 Tahun</h3>
+            <p>Dalam podcast RJL 5 bersama Fajar Aditya, seorang relawan yang pernah terlibat dalam proses evakuasi tragedi Sukhoi membagikan kesaksiannya mengenai pengalaman yang dialami selama menjalankan tugas kemanusiaan tersebut.</p>
+            
+            <p>Kisah yang dibagikan menjadi pengingat bahwa sebuah tragedi tidak hanya meninggalkan dampak bagi para korban dan keluarga, tetapi juga bagi orang-orang yang terlibat langsung dalam proses pencarian dan evakuasi.</p>
+            
+            <p>Pengalaman berada di lokasi kecelakaan, menyaksikan kondisi setelah peristiwa tersebut, serta menjalankan tanggung jawab kemanusiaan merupakan bagian dari perjalanan yang dapat meninggalkan kenangan mendalam.</p>
+            
+            <p>Kesaksian tersebut memberikan sudut pandang berbeda mengenai tragedi Sukhoi, khususnya dari sisi orang-orang yang berada di balik proses penyelamatan dan evakuasi.</p>
+
+            <h3>Gunung Salak dan Kenangan Tragedi yang Membekas</h3>
+            <p>Gunung Salak dikenal sebagai kawasan pegunungan di Jawa Barat yang memiliki medan cukup menantang. Selain menjadi kawasan wisata alam dan pendakian, wilayah ini juga pernah menjadi lokasi salah satu tragedi penerbangan terbesar yang dikenang masyarakat Indonesia.</p>
+            
+            <p>Kecelakaan Sukhoi Superjet 100 menjadi pengingat bahwa kondisi geografis dan keselamatan penerbangan merupakan hal yang sangat penting.</p>
+            
+            <p>Hasil investigasi Komite Nasional Keselamatan Transportasi (KNKT) menunjukkan adanya sejumlah faktor yang berkontribusi terhadap kecelakaan tersebut, termasuk pengabaian peringatan sistem keselamatan pesawat dan kurangnya kesadaran awak terhadap kondisi medan pegunungan.</p>
+
+            <h3>Mengenang Para Korban dan Perjuangan Tim Evakuasi</h3>
+            <p>Empat belas tahun setelah peristiwa tersebut, kisah tragedi Sukhoi tetap menjadi bagian dari sejarah yang tidak mudah dilupakan.</p>
+            
+            <p>Di balik setiap proses evakuasi, terdapat orang-orang yang bekerja dengan penuh tanggung jawab untuk menjalankan misi kemanusiaan. Mereka mempertaruhkan tenaga dan menghadapi berbagai kesulitan demi membantu proses pencarian serta penanganan para korban.</p>
+            
+            <p>Kisah para relawan juga mengajarkan arti kepedulian, keberanian, dan pentingnya membantu sesama dalam situasi yang sulit.</p>
+
+            <h3>Penutup</h3>
+            <p>Tragedi jatuhnya pesawat Sukhoi Superjet 100 di Gunung Salak bukan sekadar peristiwa kecelakaan penerbangan. Peristiwa ini menyimpan kisah kehilangan, perjuangan, dan pengabdian para relawan yang terlibat dalam proses evakuasi.</p>
+            
+            <p>Kesaksian yang dibagikan setelah bertahun-tahun berlalu menjadi pengingat bahwa di balik sebuah tragedi, terdapat banyak cerita kemanusiaan yang layak dikenang.</p>
+            
+            <p>Semoga para korban mendapatkan tempat terbaik dan keluarga yang ditinggalkan senantiasa diberikan kekuatan. Pengabdian para relawan dalam menjalankan misi kemanusiaan juga akan selalu menjadi bagian penting dari sejarah tragedi tersebut.</p>
+            
+            <p><em><strong>Sumber cerita:</strong> Podcast RJL 5 â€“ Fajar Aditya, "Pesan Terakhir Jenazah: 14 Tahun Jatuhnya Pesawat Sukhoi di Gunung Salak".</em></p>
+
+            <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">Tonton Kesaksiannya di Sini:</h3>
+            
+            <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); margin-bottom: 2rem;">
+                <iframe 
+                    src="https://www.youtube.com/embed/xIexeJo7NTk" 
+                    title="Kisah Tragedi Sukhoi Gunung Salak" 
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+          `,
+        },
+        7: {
+          title:
+            "Hilang dalam Dekapan Semeru: Kisah Misteri dan Pengalaman Tak Terlupakan",
+          category: "Cerita Pendaki",
+          catId: "story",
+          date: "28 Okt 2026",
+          time: "7 min read",
+          img: "horor.image/semeru-horor.png",
+          desc: "Kisah misteri di balik pendakian Gunung Arjuno, Sindoro, hingga kenangan mendalam di Gunung Semeru.",
+          body: `
+            <p>Gunung selalu memiliki daya tarik tersendiri bagi para pecinta alam. Keindahan pemandangan, udara sejuk, serta tantangan perjalanan menjadi alasan banyak orang tertarik untuk melakukan pendakian. Namun, di balik keindahannya, perjalanan menuju puncak gunung juga menyimpan berbagai pengalaman yang tidak selalu dapat diprediksi.</p>
+            
+            <p>Salah satu kisah yang menarik perhatian para pendaki adalah cerita dalam video RJL 5 yang mengangkat pengalaman beberapa orang ketika melakukan pendakian di sejumlah gunung di Indonesia. Kisah tersebut memperlihatkan bagaimana perjalanan yang awalnya bertujuan menikmati alam justru berubah menjadi pengalaman yang sulit dilupakan.</p>
+
+            <h3>Perjalanan yang Berubah Menjadi Pengalaman Misterius</h3>
+            <p>Dalam cerita yang disampaikan, terdapat beberapa pengalaman pendakian yang melibatkan kejadian tidak biasa. Para pendaki awalnya hanya ingin menikmati suasana alam dan melepas penat dari aktivitas sehari-hari.</p>
+            
+            <p>Namun, selama perjalanan, mereka mengaku mengalami berbagai kejadian yang sulit dijelaskan. Mulai dari mendengar suara-suara asing, melihat sesuatu yang tidak biasa, hingga mengalami kebingungan ketika mencari jalur perjalanan.</p>
+            
+            <p>Pengalaman tersebut menjadi bagian dari cerita yang kemudian dibagikan kepada masyarakat melalui kanal YouTube RJL 5.</p>
+
+            <h3>Kisah Pendakian Gunung Arjuno</h3>
+            <p>Salah satu cerita yang diangkat adalah pengalaman Bagas dan Ariel ketika melakukan pendakian di Gunung Arjuno. Perjalanan yang awalnya direncanakan sebagai kegiatan untuk melepas penat justru menghadirkan berbagai kejadian yang tidak mereka duga.</p>
+            
+            <p>Mereka mengaku mendengar suara kereta kuda dan melihat anak-anak berlarian menuju kawasan hutan. Kejadian tersebut semakin menambah ketegangan ketika mereka mengalami kesulitan menemukan jalur perjalanan.</p>
+            
+            <p>Pengalaman itu menjadi salah satu kisah yang membekas bagi keduanya setelah kembali dari pendakian.</p>
+
+            <h3>Pengalaman Menegangkan di Gunung Sindoro</h3>
+            <p>Cerita lainnya datang dari Yoga dan Ucok yang melakukan perjalanan pendakian ke Gunung Sindoro. Dalam perjalanan tersebut, Yoga mengalami kejadian yang membuatnya terpisah dari rekannya.</p>
+            
+            <p>Ia harus menghadapi perjalanan yang sulit dengan keterbatasan persediaan selama berusaha menemukan jalan keluar. Berbagai pengalaman yang dialaminya membuat perjalanan tersebut menjadi salah satu pengalaman paling berkesan dalam hidupnya.</p>
+            
+            <p>Kisah ini juga mengingatkan bahwa pendakian gunung membutuhkan persiapan yang matang, pemahaman jalur, serta kemampuan menjaga keselamatan selama perjalanan.</p>
+
+            <h3>Kenangan dan Kehilangan di Gunung Semeru</h3>
+            <p>Selain cerita dari Gunung Arjuno dan Gunung Sindoro, terdapat pula kisah yang berhubungan dengan pendakian Gunung Semeru. Cerita tersebut mengangkat pengalaman Arif bersama dua sahabatnya, Bang Daing dan Marsandi.</p>
+            
+            <p>Pendakian yang dilakukan pada masa lalu menjadi kenangan yang sangat berarti bagi Arif. Namun, perjalanan tersebut juga menyisakan pengalaman kehilangan yang memberikan dampak mendalam dalam kehidupannya.</p>
+            
+            <p>Setelah kejadian itu, pendakian gunung menjadi sesuatu yang tidak mudah baginya. Kenangan masa lalu terus membekas hingga akhirnya kisah tersebut dibagikan kembali melalui kanal RJL 5.</p>
+
+            <h3>Pentingnya Etika dan Keselamatan dalam Pendakian</h3>
+            <p>Di balik berbagai cerita yang disampaikan, terdapat pesan penting mengenai tanggung jawab setiap pendaki terhadap alam dan sesama manusia.</p>
+            
+            <p>Pendakian bukan hanya tentang mencapai puncak, tetapi juga tentang bagaimana seseorang menjaga lingkungan serta menghargai keselamatan dirinya dan orang lain.</p>
+            
+            <p>Setiap pendaki perlu memahami jalur perjalanan, mempersiapkan perlengkapan yang sesuai, menjaga komunikasi dengan kelompok, dan tidak meninggalkan anggota rombongan dalam kondisi apa pun.</p>
+            
+            <p>Selain itu, menjaga kebersihan lingkungan merupakan tanggung jawab bersama. Sampah yang dibawa selama perjalanan harus dibawa kembali turun agar keindahan alam tetap terjaga.</p>
+
+            <h3>Menjaga Alam dan Menghargai Setiap Perjalanan</h3>
+            <p>Gunung merupakan bagian dari kekayaan alam yang harus dijaga kelestariannya. Setiap orang yang berkunjung memiliki tanggung jawab untuk tidak merusak lingkungan, mengambil tumbuhan sembarangan, maupun mengganggu kehidupan satwa di dalamnya.</p>
+            
+            <p>Ada tiga prinsip yang sering disampaikan dalam kegiatan pecinta alam, yaitu tidak mengambil sesuatu selain gambar, tidak meninggalkan sesuatu selain jejak, dan tidak membunuh sesuatu selain waktu.</p>
+            
+            <p>Prinsip tersebut menjadi pengingat bahwa manusia seharusnya hadir untuk menikmati keindahan alam tanpa merusaknya.</p>
+
+            <h3>Penutup</h3>
+            <p>Kisah dalam video RJL 5 memperlihatkan bahwa setiap pendakian memiliki cerita dan pengalaman tersendiri. Ada perjalanan yang dipenuhi kebahagiaan, ada pula pengalaman yang meninggalkan kenangan mendalam bagi orang-orang yang menjalankannya.</p>
+            
+            <p>Terlepas dari berbagai cerita misterius yang berkembang, keselamatan dan kepedulian terhadap alam harus selalu menjadi prioritas utama.</p>
+            
+            <p>Pada akhirnya, gunung bukan hanya tempat untuk mencari pengalaman dan menikmati keindahan alam, tetapi juga tempat untuk belajar tentang tanggung jawab, kebersamaan, dan menghargai kehidupan.</p>
+
+            <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">Tonton Kesaksiannya di Sini:</h3>
+            
+            <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); margin-bottom: 2rem;">
+                <iframe 
+                    src="https://www.youtube.com/embed/-W-ZbBKzyU0" 
+                    title="Kisah Misteri Gunung Semeru" 
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+          `,
+        },
+        8: {
+          title:
+            "Misteri Alas Lali Jiwo: Kisah Pendaki yang Tersesat Selama 4 Hari di Gunung Arjuno",
+          category: "Cerita Pendaki",
+          catId: "story",
+          date: "12 Nov 2026",
+          time: "7 min read",
+          img: "https://images.unsplash.com/photo-1509248961158-e54f6934749c?q=80&w=1000&auto=format&fit=crop",
+          desc: "Kisah horor nyata di balik kabut tebal Gunung Arjuno. Seorang pendaki dikabarkan hilang selama empat hari di cengkeraman kawasan Alas Lali Jiwo.",
+          body: `
+                    <!-- TRIK CSS (AMAN): Nggak ngerusak background halaman Journal -->
+                    <style>
+                        /* Kita cuma ubah teks dan judulnya aja biar serem */
+                        .article-title-read { color: #d93838 !important; text-shadow: 0 0 10px rgba(217, 56, 56, 0.5); }
+                        .article-content-read p { color: #a3a3a3 !important; }
+                        .article-content-read h3 { color: #c94b4b !important; }
+                        
+                        /* Gambar utama dikasih efek gelap & agak blur (vignette) */
+                        .article-hero-img-read { 
+                            filter: grayscale(60%) brightness(0.5) contrast(1.2) !important; 
+                            box-shadow: 0 0 40px rgba(217, 56, 56, 0.3) !important;
+                        }
+                        
+                        /* Blockquote jadi bernuansa mistis */
+                        .article-content-read blockquote { 
+                            border-left-color: #d93838 !important; 
+                            color: #e5e5e5 !important; 
+                            background: rgba(217, 56, 56, 0.1) !important;
+                        }
+                    </style>
+
+                    <p><strong>Gunung Arjuno, Jawa Timur</strong> â€” Di balik indahnya hamparan sabana, Gunung Arjuno menyimpan rahasia kelam yang jarang dibicarakan para pendaki. Salah satu kisah paling mencekam datang dari seorang pendaki bernama Naam, yang harus merasakan terperangkap di alam lain selama empat hari di kawasan yang dikenal sebagai <em>Alas Lali Jiwo</em>.</p>
+
+                    <h3>Petaka di Tengah Kabut</h3>
+                    <p>Kisah ini bermula saat Naam dan rombongannya mendaki. Petaka mulai terjadi ketika Lia, salah satu anggota, mengalami cedera kaki yang cukup parah. Di tengah keterbatasan, Naam berusaha mencari pertolongan. Namun, alam seakan tidak ingin mereka pulang.</p>
+                    <p>Tiba-tiba, kabut putih pekat turun bukan seperti cuaca biasa, melainkan seperti dinding yang mengurung mereka. Jarak pandang menyusut drastis. Di tengah kepanikan itu, Naam menyadari satu hal mengerikan: ia sudah kehilangan jejak rekan-rekannya.</p>
+
+                    <h3>Gerbang Menuju Alas Lali Jiwo</h3>
+                    <p>Naam mengaku benar-benar kehilangan arah. Hutan yang tadinya ramai suara burung mendadak senyap. Sunyi. Yang tersisa hanya suara detak jantungnya sendiri dan deru angin yang aneh. Ia merasa telah melewati batas, masuk ke dimensi lain di kawasan Alas Lali Jiwo.</p>
+                    <p>Masyarakat sekitar mengenal Alas Lali Jiwo sebagai hutan yang bisa membuat siapa pun yang masuk kehilangan ingatan dan jiwanya. Pendaki yang tersesat di sini sering melaporkan hal-hal ganjil: mendengar suara orang memanggil, melihat jalan setapak yang sebenarnya tidak ada, atau berputar-putar di tempat yang sama selama berjam-jam.</p>
+                    
+                    <blockquote>"Saya berjalan lurus, tapi kok rasanya seperti ada yang menahan pundak saya dari belakang..."</blockquote>
+
+                    <h3>Empat Hari di Antara Hidup dan Mati</h3>
+                    <p>Bayangkan harus bertahan selama empat hari empat malam di tengah hutan yang seolah-olah mengubah wujud setiap kali ditebas. Logistik menipis, suhu udara turun ekstrem hingga menusuk tulang, dan mental Naam berada di titik terendah.</p>
+                    <p>Malam-malam dilaluinya dengan penuh teror. Ia mengaku kerap mendengar bisikan-bisikan halus yang memanggil namanya, seolah memintanya untuk menyerah dan beristirahat selamanya di bawah pohon-pohon tua. Rasa lapar dan haus perlahan berubah menjadi mati rasa.</p>
+
+                    <h3>Keselamatan adalah Prioritas</h3>
+                    <p>Peristiwa yang menimpa Naam bukan sekadar cerita untuk menakut-nakuti, melainkan tamparan keras bagi para pendaki. Kabut tebal, suhu dingin, dan medan yang menipu adalah nyata. Jika tidak waspada, kita bisa dengan mudah masuk ke "wilayah" yang seharusnya tidak kita masuki.</p>
+                    <p>Gunung bukanlah tempat untuk bermain-main atau bersikap sombong. Selalu jaga rombongan, bawa alat komunikasi, dan yang terpenting, jangan pernah meremehkan tanda-tanda alam.</p>
+
+                    <h3>Penutup</h3>
+                    <p>Hingga kini, kisah Naam menjadi legenda yang diingat. Sebuah pengingat bahwa di balik keindahan puncak Arjuno, ada rahasia alam yang tak bisa dijelaskan dengan logika. Petualangan sejati bukan tentang seberapa jauh kita melangkah, tapi bagaimana kita bisa pulang dengan selamat tanpa meninggalkan sebagian jiwa di sana.</p>
+                    
+                    <p><em><strong>Sumber:</strong> Kesaksian Video RJL 5 â€“ Kisah Naam dan Alas Lali Jiwo di Gunung Arjuno.</em></p>
+
+                    <h3 style="margin-top: 3rem; margin-bottom: 1.5rem;">Tonton Kesaksian Mencekamnya di Sini:</h3>
+                    
+                    <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; box-shadow: 0 10px 30px rgba(217,56,56,0.3); margin-bottom: 2rem; border: 1px solid rgba(217,56,56,0.2);">
+                        <iframe 
+                            src="https://www.youtube.com/embed/6BSzzmrrFB8" 
+                            title="Misteri Alas Lali Jiwo Gunung Arjuno" 
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                `,
+        },
+        9: {
+          title: "Trik Foto Keren di Gunung",
+          category: "Tips & Trik",
+          catId: "tips",
+          date: "20 Okt 2026",
+          time: "5 min read",
+          img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=800&auto=format&fit=crop",
+          desc: "Gunakan HP biasa untuk mendapatkan hasil jepretan yang estetik dan instagramable.",
+          body: `<p>Momen pendakian adalah momen yang sayang untuk dilewatkan begitu saja. Kamu tidak perlu kamera mahal untuk mendapatkan foto yang keren. Cukup gunakan HP biasa dengan trik berikut.</p><h3>1. Manfaatkan Golden Hour</h3><p>Waktu terbaik untuk foto adalah 1 jam setelah matahari terbit (sunrise) dan 1 jam sebelum terbenam (sunset). Cahaya matahari saat itu berwarna keemasan dan sangat lembut, membuat kulit terlihat lebih bagus dan pemandangan jadi dramatis.</p><h3>2. Gunakan Teknik Siluet</h3><p>Siluet adalah cara termudah untuk membuat foto menjadi epik. Cari sumber cahaya (matahari) di belakang subjek, lalu atur exposure HP ke titik paling terang. Subjekmu akan menjadi hitam dan bentuknya terlihat gagah dengan latar belakang langit yang indah.</p><blockquote>"Jangan hanya memotret keindahan gunungnya, tapi potretlah juga bagaimana dirimu berjuang di sana."</blockquote><h3>3. Aturan Sepertiga (Rule of Thirds)</h3><p>Aktifkan grid di kamera HP-mu. Letakkan subjek utama (misal tenda atau puncak gunung) di salah satu titik pertemuan garis grid, bukan tepat di tengah. Ini akan membuat komposisi fotomu terasa lebih seimbang dan artistik.</p><p>Jangan lupa untuk selalu menjaga kebersihan lensa kamera HP, karena seringkali jari kita menyentuhnya tanpa sadar, meninggalkan bekas minyak yang membuat foto jadi blur.</p>`,
+        },
+      };
+
+      const grid = document.getElementById("articleGrid");
+
+      function renderArticles(filter = "all") {
+        grid.innerHTML = "";
+
+        for (const id in articlesData) {
+          const art = articlesData[id];
+          if (filter !== "all" && art.catId !== filter) continue;
+
+          const card = document.createElement("div");
+          card.className = "journal-card reveal visible";
+          card.setAttribute("role", "button");
+          card.tabIndex = 0;
+          card.onclick = () => openArticle(id);
+          card.onkeydown = (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openArticle(id); } };
+
+          card.innerHTML = `
+                    <img src="${art.img}" alt="${art.title}">
+                    <div class="journal-content">
+                        <span class="category">${art.category}</span>
+                        <h3>${art.title}</h3>
+                        <p>${art.desc}</p>
+                        <div class="journal-meta">
+                            <span><i class="fa-regular fa-calendar"></i> ${art.date}</span>
+                            <span>Baca <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                `;
+          grid.appendChild(card);
+        }
+
+        // Logika buat nyembunyiin featured article kalau lagi filter
+        const featured = document.getElementById("featuredArticle");
+        if (featured) {
+          const featuredCat = featured.getAttribute("data-cat") || "story";
+          if (filter === "all" || filter === featuredCat) {
+            featured.style.display = "grid";
+          } else {
+            featured.style.display = "none";
+          }
+        }
+      }
+
+      function filterArticles(cat, btn) {
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderArticles(cat);
+      }
+
+      function openArticle(id) {
+        const art = articlesData[id];
+        if (!art) return;
+
+        document.getElementById("readCategory").textContent = art.category;
+        document.getElementById("readTitle").textContent = art.title;
+        document.getElementById("readDate").textContent = art.date;
+        document.getElementById("readTime").textContent = art.time;
+
+        const img = document.getElementById("readImg");
+        img.src = art.img;
+        img.alt = art.title;
+
+        document.getElementById("readBody").innerHTML = art.body;
+
+        document.getElementById("journal-list").style.display = "none";
+        document.getElementById("article-reader").style.display = "block";
+
+        // ==========================================
+        // NYALAIN MODE HOROR (UNTUK ARTIKEL 6, 7, DAN 8)
+        // ==========================================
+        if (id === "6" || id === "7" || id === "8") {
+          document.body.classList.add("horror-mode");
+        } else {
+          document.body.classList.remove("horror-mode");
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function closeArticle() {
+        document.getElementById("article-reader").style.display = "none";
+        document.getElementById("journal-list").style.display = "block";
+
+        // MATIIN MODE HOROR BIAR WARNA BALIK KE HIJAU
+        document.body.classList.remove("horror-mode");
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    </script>
+  </body>
+</html>
+

@@ -1,0 +1,632 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Story - Summitfund</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Panggil CSS Utama (Navbar, Footer, Variables) -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- CSS KHUSUS ABOUT PAGE -->
+    <style>
+      /* --- 1. ABOUT HERO --- */
+      .about-hero {
+        position: relative;
+        width: 100%;
+        height: 85vh;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      .about-hero-bg {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        /* Gambar Pendaki di Puncak Gunung */
+        background-image: url("https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=2000&auto=format&fit=crop");
+        background-size: cover;
+        background-position: center 30%;
+      }
+
+      .about-hero-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(
+          to right,
+          rgba(0, 0, 0, 0.7) 0%,
+          rgba(0, 0, 0, 0.2) 60%,
+          transparent 100%
+        );
+      }
+
+      .about-hero-content {
+        max-width: 650px;
+        padding: 0 4rem;
+        margin-top: 4rem;
+      }
+
+      .about-hero-title {
+        font-family: "Playfair Display", serif;
+        font-size: 4.5rem;
+        line-height: 1.1;
+        color: #fff;
+        margin-bottom: 1.5rem;
+        font-weight: 400;
+      }
+
+      .about-hero-desc {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #eee;
+        margin-bottom: 2.5rem;
+      }
+
+      /* --- 2. OUR STORY SECTION --- */
+      .our-story-section {
+        padding: 6rem 4rem;
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+
+      .story-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .story-text .subtitle {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+      }
+      .story-text .subtitle .line {
+        width: 40px;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .story-text h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 3rem;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+        font-weight: 400;
+      }
+
+      .story-text p {
+        color: #ccc;
+        line-height: 1.8;
+        margin-bottom: 1.2rem;
+        font-size: 0.95rem;
+      }
+
+      .story-img {
+        position: relative;
+      }
+
+      .story-img img {
+        width: 100%;
+        border-radius: 16px;
+        height: 500px;
+        object-fit: cover;
+      }
+
+      .story-badge {
+        position: absolute;
+        bottom: 2rem;
+        right: 2rem;
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 1.8rem;
+        color: #fff;
+        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+      }
+
+      /* --- 3. CARDS SECTION (Mission, Vision, Values) --- */
+      .cards-section {
+        padding: 0 4rem 6rem;
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+
+      .info-card {
+        background: #3a4531;
+        border-radius: 16px;
+        padding: 2.5rem 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .icon-circle {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.5rem;
+        color: #fff;
+        margin-bottom: 1.5rem;
+      }
+
+      .info-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        font-weight: 400;
+      }
+
+      .info-card p {
+        font-size: 0.9rem;
+        color: #ccc;
+        line-height: 1.6;
+      }
+
+      /* --- 4. WHY CHOOSE US SECTION --- */
+      .why-section {
+        padding: 6rem 4rem;
+        max-width: 1280px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 4rem;
+        align-items: center;
+        /* overflow: hidden; <--- GW HAPUS INI BIAR GAK KEPOTONG PAS MEKAR */
+      }
+
+      .why-text .subtitle {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+      }
+      .why-text .subtitle .line {
+        width: 40px;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .why-text h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 3rem;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+        font-weight: 400;
+      }
+
+      .why-text p {
+        color: #ccc;
+        line-height: 1.8;
+        margin-bottom: 2rem;
+        font-size: 0.95rem;
+      }
+
+      .check-list {
+        list-style: none;
+      }
+
+      .check-list li {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+        color: #eee;
+      }
+
+      .check-list li i {
+        color: #ccc;
+        font-size: 1.2rem;
+      }
+
+      /* --- Polaroid Images --- */
+      .polaroid-group {
+        position: relative;
+        height: 400px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .polaroid {
+        background: #fff;
+        padding: 10px 10px 40px 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        position: absolute;
+        /* Transisi dibikin agak lama (0.6s) biar gerakannya dramatis */
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
+      }
+
+      .polaroid img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Posisi Awal (Sebelum di-hover) */
+      .polaroid-1 {
+        width: 220px;
+        height: 280px;
+        transform: rotate(-10deg) translate(-80px, 20px);
+        z-index: 1;
+      }
+
+      .polaroid-2 {
+        width: 240px;
+        height: 300px;
+        transform: rotate(5deg) translate(20px, -20px);
+        z-index: 2;
+      }
+
+      .polaroid-3 {
+        width: 200px;
+        height: 260px;
+        transform: rotate(15deg) translate(100px, 30px);
+        z-index: 0;
+      }
+
+      /* --- EFEK HOVER (MEKAR SANGAT JAUH) --- */
+      .polaroid-group:hover .polaroid-1 {
+        transform: rotate(-25deg) translate(-200px, 40px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      }
+      .polaroid-group:hover .polaroid-2 {
+        transform: rotate(0deg) translate(0px, -60px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        z-index: 10;
+      }
+      .polaroid-group:hover .polaroid-3 {
+        transform: rotate(25deg) translate(200px, 40px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      }
+
+      /* --- 5. CTA BANNER --- */
+      .cta-banner {
+        position: relative;
+        max-width: 1280px;
+        margin: 0 auto 4rem;
+        border-radius: 16px;
+        overflow: hidden;
+        padding: 4rem;
+        background: url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1500&auto=format&fit=crop")
+          center/cover;
+      }
+
+      .cta-banner::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(57, 69, 46, 0.85);
+        z-index: 1;
+      }
+
+      .cta-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .cta-text h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+        font-weight: 400;
+      }
+
+      .cta-text p {
+        color: #ddd;
+        font-size: 1rem;
+      }
+
+      /* --- RESPONSIVE --- */
+      @media (max-width: 1024px) {
+        .story-grid,
+        .why-section {
+          grid-template-columns: 1fr;
+        }
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .cta-content {
+          flex-direction: column;
+          text-align: center;
+        }
+        .about-hero-content {
+          padding: 0 2rem;
+        }
+        .our-story-section,
+        .cards-section,
+        .why-section,
+        .cta-banner {
+          padding: 4rem 2rem;
+        }
+        .about-hero-title {
+          font-size: 3.5rem;
+        }
+        .polaroid-group {
+          transform: scale(0.8);
+        }
+      }
+      
+      @media (max-width: 768px) {
+        .about-hero-title {
+          font-size: 2.8rem;
+        }
+        .story-text h2,
+        .why-text h2 {
+          font-size: 2.2rem;
+        }
+        .story-img img {
+          height: 300px;
+        }
+        .polaroid-group {
+          height: 300px;
+          transform: scale(0.6); /* Dikecilin biar gak nabrak layar HP */
+        }
+        .cta-text h2 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. PRELOADER -->
+    <div id="preloader">
+      <div class="preloader-text">Summitfund.</div>
+    </div>
+
+    <!-- 2. NAVBAR (Langsung mode scrolled gelap) -->
+    <nav class="navbar scrolled">
+      <a href="index.html" class="logo">Summitfund.</a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html">Explore</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+
+    <!-- 3. HERO SECTION -->
+    <header class="about-hero">
+      <div class="about-hero-bg"></div>
+      <div class="about-hero-overlay"></div>
+
+      <div class="about-hero-content">
+        <div
+          class="hero-subtitle reveal"
+          style="
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: #ddd;
+            margin-bottom: 1.5rem;
+          "
+        >
+          <span style="width: 40px; height: 1px; background: #ddd"></span>
+          <span>ABOUT SUMMITFUND</span>
+        </div>
+        <h1 class="about-hero-title reveal">More Than<br />Just a Journey</h1>
+        <p class="about-hero-desc reveal">
+          Summitfund is here to inspire you to explore the beauty of nature and
+          find a greater purpose beyond the ordinary.
+        </p>
+        <a href="#story" class="btn-primary reveal">
+          <i class="fa-solid fa-play" style="font-size: 0.8rem"></i> Our Story
+        </a>
+      </div>
+    </header>
+
+    <!-- 4. OUR STORY SECTION -->
+    <section class="our-story-section" id="story">
+      <div class="story-grid">
+        <div class="story-text reveal">
+          <div class="subtitle">
+            <span class="line"></span>
+            <span>OUR STORY</span>
+          </div>
+          <h2>A Journey<br />Born from Passion</h2>
+          <p>
+            Summitfund was founded with a simple belief: that every journey into
+            nature can bring new perspective, stronger mindset, and a fuller
+            life.
+          </p>
+          <p>
+            What started as a small idea among outdoor enthusiasts has grown
+            into a platform that connects people with extraordinary destinations
+            across the world.
+          </p>
+          <a href="#" class="btn-outline" style="margin-top: 1rem"
+            >Learn More <i class="fa-solid fa-arrow-right"></i
+          ></a>
+        </div>
+        <div class="story-img reveal">
+          <!-- GAMBAR 1: Pemandangan Gunung & Awan -->
+          <img
+            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1000&auto=format&fit=crop"
+            alt="Mountain View"
+          />
+          <div class="story-badge">Explore. Discover. Belong.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CARDS SECTION -->
+    <section class="cards-section">
+      <div class="cards-grid">
+        <!-- Card 1 -->
+        <div class="info-card reveal">
+          <div class="icon-circle"><i class="fa-regular fa-compass"></i></div>
+          <h3>Our Mission</h3>
+          <p>
+            To inspire and empower everyone to explore nature, discover new
+            experiences, and live a more meaningful life.
+          </p>
+        </div>
+        <!-- Card 2 -->
+        <div class="info-card reveal" style="transition-delay: 0.1s">
+          <div class="icon-circle"><i class="fa-solid fa-mountain"></i></div>
+          <h3>Our Vision</h3>
+          <p>
+            To become the leading platform for nature exploration and outdoor
+            inspiration worldwide.
+          </p>
+        </div>
+        <!-- Card 3 -->
+        <div class="info-card reveal" style="transition-delay: 0.2s">
+          <div class="icon-circle"><i class="fa-regular fa-handshake"></i></div>
+          <h3>Our Values</h3>
+          <p>Adventure, Sustainability, Community, and a Better Tomorrow.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WHY CHOOSE US SECTION -->
+    <section class="why-section">
+      <div class="why-text reveal">
+        <div class="subtitle">
+          <span class="line"></span>
+          <span>WHY CHOOSE US</span>
+        </div>
+        <h2>Because Nature<br />Makes Life Better</h2>
+        <p>
+          At Summitfund, we believe in the power of nature to inspire, heal, and
+          bring people together.
+        </p>
+        <ul class="check-list">
+          <li>
+            <i class="fa-regular fa-circle-check"></i> Curated destinations &
+            travel guides
+          </li>
+          <li>
+            <i class="fa-regular fa-circle-check"></i> A growing community of
+            explorers
+          </li>
+          <li>
+            <i class="fa-regular fa-circle-check"></i> Commitment to sustainable
+            travel
+          </li>
+        </ul>
+      </div>
+      <div class="polaroid-group reveal">
+        <div class="polaroid polaroid-1">
+          <!-- GAMBAR 2: Hutan -->
+          <img
+            src="https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=400&auto=format&fit=crop"
+            alt="Forest"
+          />
+        </div>
+        <div class="polaroid polaroid-2">
+          <!-- GAMBAR 3: Gunung -->
+          <img
+            src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?q=80&w=400&auto=format&fit=crop"
+            alt="Mountain"
+          />
+        </div>
+        <div class="polaroid polaroid-3">
+          <!-- GAMBAR 4: Tenda di Alam -->
+          <img
+            src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=400&auto=format&fit=crop"
+            alt="Tent"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CTA BANNER -->
+    <section class="cta-banner reveal">
+      <div class="cta-content">
+        <div class="cta-text">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 1rem;
+              font-size: 0.7rem;
+              letter-spacing: 2px;
+              color: #ddd;
+              margin-bottom: 0.5rem;
+            "
+          >
+            <span style="width: 30px; height: 1px; background: #ddd"></span>
+            <span>Let's Explore Together</span>
+          </div>
+          <h2>Ready to Start Your Next Adventure?</h2>
+          <p>Join Summitfund and be part of our journey.</p>
+        </div>
+        <a
+          href="index.html#destinations"
+          class="btn-primary"
+          style="white-space: nowrap; padding: 1.2rem 2.5rem"
+          >Explore Now <i class="fa-solid fa-arrow-right"></i
+        ></a>
+      </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer class="footer">
+      <div class="footer-content">
+        <a href="index.html" class="logo">Summitfund.</a>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="socials">
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Summitfund. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- JS Utama -->
+    <script src="script.js"></script>
+  </body>
+</html>

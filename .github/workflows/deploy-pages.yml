@@ -1,4 +1,4 @@
-name: Deploy Summitfund to GitHub Pages
+﻿name: Deploy Summitfund to GitHub Pages
 
 on:
   push:
