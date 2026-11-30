@@ -320,6 +320,9 @@
 
     <!-- SCRIPT LIGHTBOX & DATA OTOMATIS -->
     <script>
+        let localizeGenericStory = null;
+        document.addEventListener("summitfund:languagechange", event => localizeGenericStory?.(event.detail.language));
+
         // --- FUNGSI LIGHTBOX ---
         function openLightbox(src) {
             const lightbox = document.getElementById('lightbox');
@@ -355,7 +358,7 @@
                 if(tinggi) document.getElementById('infoTinggi').innerText = tinggi.replace(/\s*(m|mdpl)$/i, '') + ' mdpl';
 
                 // 2. Set Gambar Otomatis (Hero + Galeri)
-                let namaFile = namaGunung.replace(/\s+/g, "_");
+                let namaFile = namaGunung.replace(/^Mount\s+/i, "").replace(/\s+/g, "_");
                 
                 let imgElement = document.getElementById('heroImg');
                 imgElement.src = urlParams.get('foto') || customData?.image || `./image/${namaFile}.jpeg`;
@@ -376,10 +379,9 @@
                         this.onerror = null; 
                         // Kalau foto utama gagal, pakai foto fallback
                         if(this.id === 'heroImg' || this.id === 'galeri1') {
-                            this.src = fallbackUrl;
+                            window.MountainImages.resolve(this, namaGunung).then(found => { if (!found) this.src = fallbackUrl; });
                         } else {
-                            // Kalau galeri 2/3 gagal, pakai foto tambahan random dari internet
-                            this.src = `https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=600&auto=format&fit=crop`;
+                            window.MountainImages.resolve(this, namaGunung).then(found => { if (!found) this.src = `https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=600&auto=format&fit=crop`; });
                         }
                     };
                 });
@@ -390,6 +392,7 @@
                 let p3 = "";
                 let subJudul = `Menjelajahi Keanggunan ${namaGunung}`;
 
+                let genericStory = false;
                 if (namaUtama === "Bromo") {
                     subJudul = "Menyapa Fajar di Lautan Pasir";
                     document.getElementById('infoKesulitan').innerText = "Mudah";
@@ -424,7 +427,8 @@
                 }
 
                 else {
-                    p1 = `Mendaki Gunung ${namaGunung} bukan sekadar aktivitas fisik, melainkan sebuah perjalanan spiritual yang mengajak jiwa untuk menyatu dengan alam. Terletak megah di tanah ${provinsi}, gunung ini telah menjadi saksi bisu ribuan kisah para penjelajah yang mendambakan ketenangan di atas awan. Bagi banyak orang, puncak ${namaGunung} adalah simbol dari tekad yang tak tergoyahkanâ€”sebuah pengingat bahwa untuk mencapai hal yang luar biasa, kita harus melewati tanjakan yang menantang.`;
+                    genericStory = true;
+                    p1 = `Mendaki Gunung ${namaGunung} bukan sekadar aktivitas fisik, melainkan sebuah perjalanan spiritual yang mengajak jiwa untuk menyatu dengan alam. Terletak megah di tanah ${provinsi}, gunung ini telah menjadi saksi bisu ribuan kisah para penjelajah yang mendambakan ketenangan di atas awan. Bagi banyak orang, puncak ${namaGunung} adalah simbol dari tekad yang tak tergoyahkan—sebuah pengingat bahwa untuk mencapai hal yang luar biasa, kita harus melewati tanjakan yang menantang.`;
                     p2 = `Sepanjang perjalanan menuju puncak, Anda akan disuguhi lanskap yang berganti-ganti bak lukisan alam. Mulai dari rimbunnya hutan tropis yang menyegarkan mata, udara pegunungan yang menusuk tulang namun bersih, hingga hamparan sabana yang seolah tak berujung. Di ketinggian ${tinggi ? tinggi + ' meter di atas permukaan laut' : 'tertentu'}, Anda akan merasakan sensasi seolah berjalan di atas lantai langit. Saat malam tiba, taburan bintang tanpa polusi cahaya akan menjadi teman setia, sebelum akhirnya disambut oleh kemegahan matahari terbit (sunrise) yang magis.`;
                     p3 = `Namun, keindahan Gunung ${namaGunung} harus dibayar dengan persiapan yang matang. Rute pendakian yang menantang menuntut kondisi fisik yang prima dan mental yang kuat. Pastikan Anda membawa perlengkapan yang sesuai, menghormati adat istiadat setempat, dan selalu menjaga kebersihan dengan tidak meninggalkan sampah. Sebab, menjaga kelestarian alam adalah cara kita berterima kasih kepada Sang Pencipta. Sudah siapkah Anda menaklukkan puncak ${namaGunung}?`;
                 }
@@ -433,6 +437,37 @@
                 document.getElementById('paragraf1').innerText = p1;
                 document.getElementById('paragraf2').innerText = p2;
                 document.getElementById('paragraf3').innerText = p3;
+                if (genericStory && !customData?.description) {
+                    const genericStories = {
+                        id: [subJudul, p1, p2, p3],
+                        en: [
+                            'Discovering the Majesty of ' + namaGunung,
+                            'Hiking ' + namaGunung + ' is more than a physical challenge; it is a chance to reconnect with nature. Located in ' + provinsi + ', this mountain rewards visitors with peaceful landscapes and a memorable summit.',
+                            'The trail passes through changing scenery, from forest and open slopes to wide mountain views. At ' + (tinggi ? tinggi + ' meters above sea level' : 'higher elevations') + ', take time to enjoy the surroundings and the clear night sky.',
+                            'A rewarding hike starts with careful preparation. Check current trail conditions, bring suitable gear and enough water, follow local guidance, and carry all your rubbish back down.'
+                        ],
+                        ja: [
+                            namaGunung + 'の雄大さを訪ねて',
+                            namaGunung + 'への登山は、体力への挑戦であると同時に、自然と向き合う旅です。' + provinsi + 'に位置するこの山では、穏やかな景色と心に残る山頂の眺めを楽しめます。',
+                            '登山道では、森や開けた斜面、広がる山並みへと景色が移り変わります。' + (tinggi ? '標高' + tinggi + 'メートル' : '標高の高い場所') + 'では、周囲の自然や澄んだ夜空をゆっくり味わいましょう。',
+                            '安全で充実した登山には、事前の準備が欠かせません。最新の登山道情報を確認し、適切な装備と十分な水を用意して、現地の案内に従い、ごみはすべて持ち帰りましょう。'
+                        ],
+                        ar: [
+                            'اكتشف روعة ' + namaGunung,
+                            'إن تسلق ' + namaGunung + ' ليس تحديًا بدنيًا فحسب، بل فرصة للتواصل مع الطبيعة. يقع هذا الجبل في ' + provinsi + '، ويكافئ زواره بمناظر هادئة وإطلالة لا تُنسى من القمة.',
+                            'يمر المسار بمناظر متغيرة، من الغابات والمنحدرات المفتوحة إلى مشاهد الجبال الواسعة. ' + (tinggi ? 'وعلى ارتفاع ' + tinggi + ' مترًا فوق سطح البحر' : 'وعلى المرتفعات') + '، تمهّل للاستمتاع بالطبيعة والسماء الصافية ليلًا.',
+                            'تبدأ الرحلة الممتعة باستعداد جيد. تحقق من حالة المسارات، واحمل معدات مناسبة وماءً كافيًا، واتبع إرشادات المنطقة، وأعد جميع نفاياتك معك.'
+                        ]
+                    };
+                    localizeGenericStory = language => {
+                        const story = genericStories[language] || genericStories.id;
+                        document.getElementById('subJudul').innerText = story[0];
+                        document.getElementById('paragraf1').innerText = story[1];
+                        document.getElementById('paragraf2').innerText = story[2];
+                        document.getElementById('paragraf3').innerText = story[3];
+                    };
+                    localizeGenericStory(window.SummitI18n?.getLanguage() || 'id');
+                }
                 if (customData?.description) {
                     document.getElementById('subJudul').innerText = `Tentang ${namaGunung}`;
                     document.getElementById('paragraf1').innerText = customData.description;
@@ -450,7 +485,6 @@
     </script>
 </body>
 </html>
-
 
 
 

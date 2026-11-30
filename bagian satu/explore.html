@@ -588,7 +588,7 @@
           // DI SINI LINK KE HALAMAN DETAIL-NYA DIPASANG
           const cardHTML = `
                       <div class="explore-card reveal visible">
-                          <img src="${imgLokal}" onerror="this.style.display='none';" alt="${gunung.nama}">
+                          <img src="${imgLokal}" data-mountain="${gunung.nama}" onerror="MountainImages.resolve(this)" alt="${gunung.nama}">
                           <div class="explore-card-info">
                               <div>
                                   <h3>${gunung.nama}</h3>

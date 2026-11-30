@@ -790,3 +790,49 @@ body { background: var(--bg-color); }
     .newsletter-content { gap: 1rem; padding: 1.75rem 1.25rem; }
     .newsletter-form { flex-direction: column; gap: .65rem; margin-top: .25rem; }
 }
+
+/* Keep the home hero flush with the bottom edge of the viewport. */
+.hero { height: 100vh; height: 100svh; min-height: 100svh; }
+
+/* Swap the featured destination actions. */
+#destinations .destination-actions { order: 2; }
+#destinations .view-all { order: 3; }
+@media (max-width: 1024px) {
+    #destinations .destination-actions { grid-column: 1; justify-self: start; }
+    #destinations .view-all { grid-column: 2; justify-self: end; }
+}
+@media (max-width: 420px) {
+    #destinations .destination-actions { order: 2; }
+    #destinations .view-all { order: 3; }
+}
+
+/* Language menu and right-to-left layout */
+.language-switcher { flex: 0 0 auto; margin-left: 1.5rem; padding: .55rem .75rem; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; background: rgba(20,30,24,.58); color: #fff; font: 500 .78rem 'Inter', sans-serif; cursor: pointer; }
+.language-switcher option { color: #17231c; background: #f5f2e9; }
+@media (max-width: 768px) { .language-switcher { margin: 0 .85rem 0 auto; padding: .45rem .55rem; font-size: .7rem; } }
+html[dir='rtl'] body { direction: rtl; }
+html[dir='rtl'] .navbar { direction: rtl; }
+html[dir='rtl'] .hero-content { align-items: flex-end; text-align: right; }
+html[dir='rtl'] .hero-subtitle { flex-direction: row-reverse; }
+html[dir='rtl'] .scroll-down { left: auto; right: 4rem; flex-direction: row-reverse; }
+html[dir='rtl'] .section-header { direction: rtl; }
+html[dir='rtl'] .section-title-wrap { flex-direction: row-reverse; }
+html[dir='rtl'] .about-grid { direction: rtl; }
+html[dir='rtl'] .footer-content { direction: rtl; }
+html[dir='rtl'] .language-switcher { margin-left: 0; margin-right: 1.5rem; }
+@media (max-width: 768px) { html[dir='rtl'] .scroll-down { right: 1.35rem; } html[dir='rtl'] .language-switcher { margin: 0 auto 0 .85rem; } }
+
+/* Keep destination captions clear of the arrow in Arabic RTL mode. */
+html[dir='rtl'] #destinations .dest-info { text-align: right; padding-left: 4.25rem; padding-right: 1.25rem; }
+html[dir='rtl'] #destinations .dest-info h3, html[dir='rtl'] #destinations .dest-info p { direction: ltr; text-align: right; }
+html[dir='rtl'] #destinations .dest-info p { flex-direction: row-reverse; justify-content: flex-end; }
+html[dir='rtl'] #destinations .btn-arrow { left: 1.2rem; right: auto; }
+html[dir='rtl'] #destinations .section-title-wrap { flex-direction: row; }
+html[dir='rtl'] #destinations .section-header { gap: 1.25rem; }
+html[dir='rtl'] #destinations .destination-actions, html[dir='rtl'] #destinations .view-all { white-space: nowrap; }
+
+.mountain-photo-credit { position: absolute; z-index: 5; top: .55rem; left: .55rem; max-width: calc(100% - 1.1rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: .3rem .5rem; border-radius: 999px; background: rgba(10,18,14,.72); color: rgba(255,255,255,.88); font: 500 .62rem 'Inter', sans-serif; text-decoration: none; backdrop-filter: blur(8px); }
+.mountain-photo-credit:hover { background: rgba(10,18,14,.92); color: #fff; }
+
+.language-switcher { box-sizing: border-box; width: 4rem; min-width: 4rem; padding-left: .45rem; padding-right: .35rem; text-align: center; }
+@media (max-width: 768px) { .language-switcher { width: 3.7rem; min-width: 3.7rem; } }
