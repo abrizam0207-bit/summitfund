@@ -592,7 +592,7 @@ window.MountainImages = (() => {
 
     const translations = {
         en: {
-            languageLabel: 'Choose language', pageTitle: 'Summitfund - Find Your Next Adventure', home: 'Home', explore: 'Explore', about: 'About',
+            languageLabel: 'Choose language', pageTitle: 'Summitfund - Find Your Next Adventure', home: 'Home', explore: 'Explore', about: 'About', chooseRinjaniRoute: 'Choose a hiking route', mapTerrain: 'SATELLITE TERRAIN', rinjaniTrailMap: 'Rinjani Trail 3D', resetMapView: 'Reset view', rinjaniMapNote: 'Route lines are illustrative previews, not GPS tracks. Check current trail status with the national park before hiking.',
             heroEyebrow: 'DISCOVER THE BEAUTY OF NATURE', scrollDown: 'Scroll Down', aboutEyebrow: 'ABOUT SUMMITFUND', menuLabel: 'Menu', heroTitle: 'Find Your Next<br>Adventure.',
             heroDesc: 'Discover breathtaking destinations<br>and experience the beauty of the mountains.',
             exploreDestinations: 'Explore Destinations', featuredDestinations: 'Featured Destinations', mountRinjani: 'Mount Rinjani', mountBromo: 'Mount Bromo', mountSemeru: 'Mount Semeru', mountMerbabu: 'Mount Merbabu', locationRinjani: 'Lombok, Indonesia', locationEastJava: 'East Java, Indonesia', locationCentralJava: 'Central Java, Indonesia',
@@ -607,7 +607,7 @@ window.MountainImages = (() => {
             emailPlaceholder: 'Your email address', subscribe: 'Subscribe', copyright: '© 2026 Summitfund. All rights reserved.'
         },
         id: {
-            languageLabel: 'Pilih bahasa', pageTitle: 'Summitfund - Temukan Petualanganmu', home: 'Beranda', explore: 'Jelajahi', about: 'Tentang',
+            languageLabel: 'Pilih bahasa', pageTitle: 'Summitfund - Temukan Petualanganmu', home: 'Beranda', explore: 'Jelajahi', about: 'Tentang', chooseRinjaniRoute: 'Pilih jalur pendakian', mapTerrain: 'MEDAN SATELIT', rinjaniTrailMap: 'Rute Rinjani 3D', resetMapView: 'Atur ulang tampilan', rinjaniMapNote: 'Garis rute hanya pratinjau ilustratif, bukan jejak GPS. Periksa status jalur terkini ke pihak taman nasional sebelum mendaki.',
             heroEyebrow: 'TEMUKAN KEINDAHAN ALAM', scrollDown: 'Gulir ke Bawah', aboutEyebrow: 'TENTANG SUMMITFUND', menuLabel: 'Menu', heroTitle: 'Temukan<br>Petualanganmu.',
             heroDesc: 'Temukan destinasi yang menakjubkan<br>dan rasakan keindahan pegunungan.',
             exploreDestinations: 'Jelajahi Destinasi', featuredDestinations: 'Destinasi Pilihan', mountRinjani: 'Gunung Rinjani', mountBromo: 'Gunung Bromo', mountSemeru: 'Gunung Semeru', mountMerbabu: 'Gunung Merbabu', locationRinjani: 'Lombok, Indonesia', locationEastJava: 'Jawa Timur, Indonesia', locationCentralJava: 'Jawa Tengah, Indonesia',
@@ -622,7 +622,7 @@ window.MountainImages = (() => {
             emailPlaceholder: 'Alamat email Anda', subscribe: 'Berlangganan', copyright: '© 2026 Summitfund. Hak cipta dilindungi.'
         },
         ja: {
-            languageLabel: '言語を選択', pageTitle: 'Summitfund - 次の冒険を見つけよう',
+            languageLabel: '言語を選択', pageTitle: 'Summitfund - 次の冒険を見つけよう', chooseRinjaniRoute: '登山ルートを選択', mapTerrain: '衛星地形', rinjaniTrailMap: 'リンジャニ登山ルート 3D', resetMapView: '表示をリセット', rinjaniMapNote: 'ルート線は参考用のイメージで、GPSデータではありません。登山前に国立公園で最新の登山道情報をご確認ください。',
             home: 'ホーム', explore: '探す', about: '紹介',
             heroEyebrow: '自然の美しさを見つけよう', scrollDown: '下へスクロール', aboutEyebrow: 'SUMMITFUNDについて', menuLabel: 'メニュー',
             heroTitle: '次の冒険を<br>見つけよう。', heroDesc: '心を動かす旅先を見つけて、<br>山々の美しさを体験しよう。',
@@ -638,7 +638,7 @@ window.MountainImages = (() => {
             newsletterText: 'ジャーナルを購読して、新しい旅先を見つけましょう。', emailPlaceholder: 'メールアドレス', subscribe: '購読する', copyright: '© 2026 Summitfund. All rights reserved.'
         },
         ar: {
-            languageLabel: 'اختر اللغة', pageTitle: 'Summitfund - اكتشف مغامرتك القادمة',
+            languageLabel: 'اختر اللغة', pageTitle: 'Summitfund - اكتشف مغامرتك القادمة', chooseRinjaniRoute: 'اختر مسار التسلق', mapTerrain: 'تضاريس الأقمار الصناعية', rinjaniTrailMap: 'مسار رينجاني ثلاثي الأبعاد', resetMapView: 'إعادة ضبط العرض', rinjaniMapNote: 'خطوط المسارات للعرض التوضيحي وليست مسارات GPS. تحقق من حالة المسارات الحالية لدى إدارة الحديقة الوطنية قبل التسلق.',
             home: 'الرئيسية', explore: 'استكشف', about: 'من نحن',
             heroEyebrow: 'اكتشف جمال الطبيعة', scrollDown: 'مرر للأسفل', aboutEyebrow: 'عن SUMMITFUND', menuLabel: 'القائمة',
             heroTitle: 'اكتشف<br>مغامرتك القادمة.', heroDesc: 'اكتشف وجهات مذهلة<br>واستمتع بجمال الجبال.',

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.20.0/dist/maplibre-gl.css">
     
     <link rel="stylesheet" href="style.css">
 
@@ -18,6 +19,24 @@
             max-width: 1280px;
             margin: 0 auto;
         }
+
+        .detail-back-explore {
+            display: inline-flex;
+            align-items: center;
+            gap: .55rem;
+            margin: 0 0 1.5rem;
+            padding: .7rem 1rem;
+            border: 1px solid rgba(229,192,123,.55);
+            border-radius: 999px;
+            color: #f5f2e9;
+            background: rgba(255,255,255,.035);
+            font-size: .9rem;
+            text-decoration: none;
+            transition: background .2s ease, color .2s ease, transform .2s ease;
+        }
+        .detail-back-explore:hover { color: #17221c; background: #e5c07b; transform: translateY(-1px); }
+        .detail-back-explore:focus-visible { outline: 2px solid #e5c07b; outline-offset: 3px; }
+        .detail-back-explore.is-section { margin-top: 1rem; }
 
         .detail-hero {
             position: relative;
@@ -126,6 +145,46 @@
             top: 8rem;
         }
 
+        .detail-sidebar { align-self: start; display: grid; gap: 1.25rem; position: sticky; top: 8rem; }
+        .detail-sidebar .info-card { position: static; }
+        .rinjani-map-card { overflow: hidden; border: 1px solid rgba(229,192,123,.2); border-radius: 14px; background: #17251f; box-shadow: 0 16px 38px rgba(0,0,0,.22); }
+        .rinjani-map-card[hidden] { display: none; }
+        .rinjani-map-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: 1rem 1rem .85rem; }
+        .rinjani-map-actions { display: flex; align-items: center; gap: .45rem; }
+        .rinjani-map-kicker { display: block; margin-bottom: .3rem; color: #e5c07b; font: 700 .62rem 'Inter', sans-serif; letter-spacing: .14em; }
+        .rinjani-map-heading h3 { color: #f5f2e9; font: 400 1.2rem 'Playfair Display', serif; }
+        .rinjani-map-reset { padding: .45rem .65rem; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; color: #e8e6df; background: rgba(255,255,255,.06); font: 600 .68rem 'Inter', sans-serif; cursor: pointer; }
+        .rinjani-map-reset:hover { color: #18251f; background: #e5c07b; }
+        .rinjani-map-expand { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 32px; padding: .4rem .65rem; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; color: #e8e6df; background: rgba(255,255,255,.06); font: 600 .68rem 'Inter', sans-serif; white-space: nowrap; cursor: pointer; }
+        .rinjani-map-expand:hover { color: #18251f; background: #e5c07b; }
+        .rinjani-route-controls { display: grid; gap: .4rem; padding: 0 1rem .9rem; }
+        .rinjani-route-controls label { color: rgba(245,242,233,.7); font: 600 .68rem 'Inter', sans-serif; }
+        .rinjani-route-controls select { width: 100%; padding: .7rem .8rem; border: 1px solid rgba(229,192,123,.35); border-radius: 8px; color: #f5f2e9; background: #26372e; font: 500 .78rem 'Inter', sans-serif; }
+        .rinjani-route-summary { margin: 0; padding: .8rem 1rem 0; color: #f0d18c; font: 600 .72rem/1.5 'Inter', sans-serif; }
+        .rinjani-stops { margin: .6rem 1rem 0; padding: .8rem .9rem; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; background: rgba(255,255,255,.035); }
+        .rinjani-stops-heading { display:flex; justify-content:space-between; gap:.75rem; align-items:baseline; margin-bottom:.5rem; color:#f5f2e9; font:600 .78rem 'Inter',sans-serif; }
+        .rinjani-stops-distance { color:#f0d18c; font-weight:700; white-space:nowrap; }
+        .rinjani-stops-list { display:grid; gap:.35rem; margin:0; padding:0; list-style:none; counter-reset:trail-stop; }
+        .rinjani-stops-list li { counter-increment:trail-stop; display:grid; grid-template-columns:1.2rem 1fr; gap:.4rem; color:rgba(245,242,233,.82); font: .7rem/1.45 'Inter',sans-serif; }
+        .rinjani-stops-list li::before { content:counter(trail-stop); color:#e5c07b; font-weight:700; }
+        .rinjani-stops-note { margin:.55rem 0 0; color:rgba(245,242,233,.58); font:.62rem/1.45 'Inter',sans-serif; }
+        #rinjaniMap { width: 100%; height: 360px; background: #25352d; }
+        .rinjani-map-card:fullscreen { width: min(1100px, 96vw); max-height: 96vh; overflow-y: auto; border-radius: 16px; background: #17251f; }
+        .rinjani-map-card:fullscreen #rinjaniMap { height: min(65vh, 720px); }
+        .rinjani-map-card.is-expanded { position: fixed; z-index: 12001; inset: 2vh auto auto 50%; width: min(1100px, 96vw); max-height: 96vh; overflow-y: auto; transform: translateX(-50%); }
+        .rinjani-map-card.is-expanded #rinjaniMap { height: min(65vh, 720px); }
+        body.rinjani-map-expanded::before { content: ''; position: fixed; inset: 0; z-index: 12000; background: rgba(0,0,0,.78); }
+        body.rinjani-map-expanded { overflow: hidden; }
+        .rinjani-map-note { padding: .85rem 1rem 1rem; color: rgba(245,242,233,.66); font: .7rem/1.55 'Inter', sans-serif; }
+        .rinjani-map-route-label { padding: .35rem .55rem; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; color: #fff; background: rgba(17,28,23,.88); box-shadow: 0 4px 12px rgba(0,0,0,.3); font: 700 .62rem 'Inter', sans-serif; white-space: nowrap; }
+        .rinjani-map-pin { position: relative; width: 18px; height: 18px; }
+        .rinjani-map-marker { position: absolute; inset: 2px; border: 3px solid #fff; border-radius: 50%; background: #e5c07b; box-shadow: 0 0 0 4px rgba(229,192,123,.3), 0 3px 12px rgba(0,0,0,.5); }
+        .rinjani-map-marker.is-summit { inset: 0; background: #c75d52; }
+        .rinjani-map-route-label { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); }
+        .maplibregl-ctrl-group { overflow: hidden; border: 1px solid rgba(229,192,123,.2) !important; border-radius: 10px !important; background: rgba(20,32,26,.9) !important; }
+        .maplibregl-ctrl-group button { filter: invert(.88) sepia(.2) saturate(.7); }
+        .maplibregl-ctrl-attrib { max-width: calc(100% - 16px); font-size: 9px !important; }
+
         .info-card h3 {
             font-family: 'Playfair Display', serif;
             font-size: 1.5rem;
@@ -209,7 +268,8 @@
             .detail-main { padding: 8rem 2rem 3rem; }
             .detail-hero h1 { font-size: 3rem; }
             .gallery-grid { grid-template-columns: repeat(3, 1fr); }
-            .info-card { position: static; }
+            .info-card, .detail-sidebar { position: static; }
+            #rinjaniMap { height: 330px; }
         }
     </style>
 </head>
@@ -239,6 +299,7 @@
                 <p><i class="fa-solid fa-location-dot"></i> <span id="heroProv">Provinsi</span></p>
             </div>
         </div>
+        <a class="detail-back-explore" href="explore.html#mountainsList"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Kembali ke Jelajahi Gunung</a>
 
         <!-- Konten & Sidebar -->
         <div class="detail-grid">
@@ -248,6 +309,7 @@
                 <p id="paragraf1">Memuat cerita...</p>
                 <p id="paragraf2">Memuat cerita...</p>
                 <p id="paragraf3">Memuat cerita...</p>
+                <a class="detail-back-explore is-section" href="explore.html#mountainsList"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Kembali ke Jelajahi Gunung</a>
 
                 <!-- GALERI FOTO -->
                 <h2 style="margin-top: 3rem;">Galeri Pendakian</h2>
@@ -262,8 +324,10 @@
                         <img id="galeri3" src="" alt="Gallery 3">
                     </div>
                 </div>
+                <a class="detail-back-explore is-section" href="explore.html#mountainsList"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Kembali ke Jelajahi Gunung</a>
             </div>
 
+            <aside class="detail-sidebar">
             <div class="info-card">
                 <h3>Informasi Pendakian</h3>
                 <div class="info-item">
@@ -285,7 +349,34 @@
                 
                 <!-- TOMBOL INSTAGRAM -->
                 <a href="https://www.instagram.com/sunrisetrip_?xtok=MXBxZ3pzejF6ZWhvbA==" target="_blank" class="btn-book">Pesan Guide Sekarang</a>
+                <a class="detail-back-explore is-section" href="explore.html#mountainsList"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Kembali ke Jelajahi Gunung</a>
             </div>
+            <section class="rinjani-map-card" id="rinjaniMapPanel" hidden aria-label="Peta 3D Gunung Rinjani">
+                <div class="rinjani-map-heading">
+                    <div><span class="rinjani-map-kicker" data-i18n="mapTerrain">SATELLITE TERRAIN</span><h3 data-i18n="rinjaniTrailMap">Rinjani Trail 3D</h3></div>
+                    <div class="rinjani-map-actions">
+                        <button class="rinjani-map-expand" id="rinjaniMapExpand" type="button" aria-expanded="false" aria-label="Perbesar peta"><i class="fa-solid fa-expand" aria-hidden="true"></i><span>Perbesar</span></button>
+                        <button class="rinjani-map-reset" id="rinjaniMapReset" type="button" data-i18n="resetMapView">Reset view</button>
+                    </div>
+                </div>
+                <div class="rinjani-route-controls">
+                    <label for="rinjaniRouteSelect" data-i18n="chooseRinjaniRoute">Pilih jalur pendakian</label>
+                    <select id="rinjaniRouteSelect">
+                        <option value="sembalun">Sembalun · Puncak Rinjani</option>
+                        <option value="senaru">Senaru · Puncak Rinjani</option>
+                        <option value="torean">Torean · Danau Segara Anak</option>
+                        <option value="timbanuh">Timbanuh · Pelawangan Timbanuh</option>
+                        <option value="aikberik">Aik Berik · Kondo/Sangkareang</option>
+                        <option value="tetebatu">Tetebatu · Kondo/Sangkareang → Aik Berik</option>
+                    </select>
+                </div>
+                <div id="rinjaniMap" role="application" aria-label="Peta satelit 3D rute pendakian Gunung Rinjani"></div>
+                <p class="rinjani-route-summary" id="rinjaniRouteSummary"></p>
+                <div class="rinjani-stops" aria-live="polite"><div class="rinjani-stops-heading"><span>Pos &amp; titik jalur</span><span class="rinjani-stops-distance" id="rinjaniRouteDistance"></span></div><ol class="rinjani-stops-list" id="rinjaniStopsList"></ol><p class="rinjani-stops-note" id="rinjaniStopsNote"></p></div>
+                <p class="rinjani-map-note" data-i18n="rinjaniMapNote">Garis rute hanya pratinjau ilustratif, bukan jejak GPS. Periksa status jalur terkini ke pihak taman nasional sebelum mendaki.</p>
+                <a class="detail-back-explore is-section" href="explore.html#mountainsList"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Kembali ke Jelajahi Gunung</a>
+            </section>
+            </aside>
         </div>
 
     </main>
@@ -317,6 +408,354 @@
     </footer>
 
     <script src="script.js"></script>
+    <script type="module">
+        const params = new URLSearchParams(window.location.search);
+        let customName = '';
+        try {
+            const customId = params.get('customId');
+            if (customId) customName = JSON.parse(localStorage.getItem('summitfund-featured-destinations') || '[]').find((item) => item.id === customId)?.name || '';
+        } catch {}
+        const mountainName = (params.get('gunung') || customName).replace(/^Mount\s+/i, '').trim().toLowerCase();
+        const panel = document.getElementById('rinjaniMapPanel');
+
+        if (mountainName === 'rinjani' || mountainName === 'kerinci' || mountainName === 'puncak jaya' || mountainName === 'carstensz' || mountainName === 'carstensz pyramid' || mountainName === 'semeru' || mountainName === 'merbabu' || mountainName === 'latimojong' || mountainName === 'leuser' || mountainName === 'slamet' || mountainName === 'sumbing') {
+            const maplibregl = await import('https://unpkg.com/maplibre-gl@6.20.0/dist/maplibre-gl.mjs');
+            panel.hidden = false;
+            const isKerinci = mountainName === 'kerinci';
+            const isCarstensz = ['puncak jaya', 'carstensz', 'carstensz pyramid'].includes(mountainName);
+            const isSemeru = mountainName === 'semeru';
+            const isMerbabu = mountainName === 'merbabu';
+            const isLatimojong = mountainName === 'latimojong';
+            const isLeuser = mountainName === 'leuser';
+            const isSlamet = mountainName === 'slamet';
+            const isSumbing = mountainName === 'sumbing';
+            const startView = isSlamet ? { center: [109.22,-7.2385], zoom: 10.5, pitch: 62, bearing: -12 } : isSumbing ? { center: [110.0712,-7.3836], zoom: 11.2, pitch: 64, bearing: -12 } : isLeuser ? { center: [97.235, 3.88], zoom: 10.5, pitch: 62, bearing: -18 } : isLatimojong ? { center: [120.005, -3.401], zoom: 12, pitch: 66, bearing: -28 } : isMerbabu ? { center: [110.44, -7.455], zoom: 11.3, pitch: 66, bearing: -16 } : isSemeru ? { center: [112.93, -8.065], zoom: 11.5, pitch: 66, bearing: -14 } : isCarstensz ? { center: [137.158, -4.076], zoom: 14, pitch: 64, bearing: -20 } : isKerinci ? { center: [101.267, -1.718], zoom: 12.2, pitch: 63, bearing: -12 } : { center: [116.45, -8.395], zoom: 11.1, pitch: 66, bearing: -24 };
+            panel.setAttribute('aria-label', isSlamet ? 'Peta 3D Gunung Slamet' : isSumbing ? 'Peta 3D Gunung Sumbing' : isLeuser ? 'Peta 3D Gunung Leuser' : isLatimojong ? 'Peta 3D Gunung Latimojong' : isMerbabu ? 'Peta 3D Gunung Merbabu' : isSemeru ? 'Peta 3D Gunung Semeru' : isCarstensz ? 'Peta 3D Puncak Jaya / Carstensz Pyramid' : isKerinci ? 'Peta 3D Gunung Kerinci' : 'Peta 3D Gunung Rinjani');
+            panel.querySelector('[data-i18n="rinjaniTrailMap"]').textContent = isSlamet ? 'Slamet · Jalur pendakian' : isSumbing ? 'Sumbing · Jalur pendakian' : isLeuser ? 'Leuser · Jalur Kedah' : isLatimojong ? 'Latimojong · Jalur Karangan' : isMerbabu ? 'Merbabu · Lima Jalur Resmi' : isSemeru ? 'Semeru · Jalur Ranupani' : isCarstensz ? 'Puncak Jaya · Carstensz 3D' : isKerinci ? 'Kerinci Trail 3D' : 'Rinjani Trail 3D';
+            document.getElementById('rinjaniMap').setAttribute('aria-label', isSlamet ? 'Peta satelit 3D jalur pendakian Gunung Slamet' : isSumbing ? 'Peta satelit 3D jalur pendakian Gunung Sumbing' : isLeuser ? 'Peta satelit 3D jalur ekspedisi Gunung Leuser via Kedah' : isLatimojong ? 'Peta satelit 3D jalur pendakian Gunung Latimojong via Karangan' : isMerbabu ? 'Peta satelit 3D lima jalur pendakian Gunung Merbabu' : isSemeru ? 'Peta satelit 3D jalur pendakian Gunung Semeru' : isCarstensz ? 'Peta satelit 3D pendakian Puncak Jaya' : isKerinci ? 'Peta satelit 3D jalur pendakian Gunung Kerinci' : 'Peta satelit 3D rute pendakian Gunung Rinjani');
+            if (isSemeru) panel.querySelector('.rinjani-map-note').textContent = 'Info TNBTS saat ini: jalur hanya dibuka sampai Ranu Kumbolo. Lanjutan ke Mahameru tertutup; pilihan rute historis hanya untuk melihat peta, bukan jalur yang boleh didaki.';
+            if (isMerbabu) panel.querySelector('.rinjani-map-note').textContent = 'Lima jalur resmi ditampilkan. Pengumuman BTNGMb 24 Nov 2026: Thekelan tutup 23–25 Desember dan Suwanting 23–24 Desember 2026. Cek status booking dan kondisi jalur sebelum berangkat; posisi pin merupakan perkiraan peta.';
+            if (isLatimojong) panel.querySelector('.rinjani-map-note').textContent = 'Rute Karangan menuju puncak Rantemario, melewati Pos 1–7. Jarak dan nama pos mengikuti peta rute; koordinat pin adalah perkiraan visual, bukan navigasi GPS. Pastikan izin lintas dan kondisi jalur kepada pengelola lokal.';
+            if (isLeuser) panel.querySelector('.rinjani-map-note').textContent = 'Rute Kedah ditampilkan sebagai skema ekspedisi ±51 km sekali jalan; pin dan garis rute merupakan perkiraan, bukan navigasi GPS. Jalur lain yang disebut sumber: Agusan, Meukek, dan Khansa; belum tersedia data titik yang cukup untuk dipetakan. Wajib konfirmasi izin, kondisi jalur, dan pemandu resmi kepada BB-TNGL.';
+            if (isSlamet) panel.querySelector('.rinjani-map-note').textContent = 'Status Waspada: peta dibatasi sampai batas aman sekitar 2 km dari kawah, bukan puncak. Jalur yang dipilih memiliki titik pos perkiraan dari peta topografi; cek PVMBG dan basecamp sebelum berangkat.';
+            if (isSumbing) panel.querySelector('.rinjani-map-note').textContent = 'Pilih jalur Garung, Bowongso, Butuh, Cepit, atau Banaran. Sebagian jalur dilaporkan ditutup sementara karena kebakaran; cek status basecamp sebelum berangkat. Pin merupakan perkiraan dari peta topografi.';
+            const map = new maplibregl.Map({
+                container: 'rinjaniMap',
+                center: startView.center,
+                zoom: startView.zoom,
+                pitch: startView.pitch,
+                bearing: startView.bearing,
+                maxPitch: 85,
+                style: {
+                    version: 8,
+                    sources: {
+                        imagery: {
+                            type: 'raster',
+                            tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+                            tileSize: 256,
+                            maxzoom: 19,
+                            attribution: 'Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community'
+                        },
+                        terrain: {
+                            type: 'raster-dem',
+                            url: 'https://tiles.mapterhorn.com/tilejson.json',
+                            encoding: 'terrarium',
+                            attribution: 'Terrain © Mapterhorn and open elevation data providers'
+                        }
+                    },
+                    layers: [
+                        { id: 'satellite-imagery', type: 'raster', source: 'imagery' },
+                        { id: 'terrain-shading', type: 'hillshade', source: 'terrain', paint: { 'hillshade-shadow-color': '#1a241e', 'hillshade-highlight-color': '#d9c89e', 'hillshade-exaggeration': 0.28 } }
+                    ],
+                    terrain: { source: 'terrain', exaggeration: 1.25 },
+                    sky: {}
+                }
+            });
+            map.addControl(new maplibregl.NavigationControl({ visualizePitch: true, showZoom: true, showCompass: true }), 'top-right');
+
+            let routes = {
+                sembalun: {
+                    summary: 'Sembalun → Pelawangan Sembalun → Puncak Rinjani',
+                    coordinates: [[116.531,-8.371],[116.518,-8.376],[116.505,-8.382],[116.492,-8.388],[116.479,-8.393],[116.466,-8.397],[116.453,-8.396],[116.449,-8.391],[116.454,-8.397],[116.459,-8.404],[116.4578,-8.4119]],
+                    stops: [{name:'Sembalun',coordinates:[116.531,-8.371]},{name:'Pos 1 · perkiraan',coordinates:[116.516,-8.377]},{name:'Pos 2 · perkiraan',coordinates:[116.499,-8.384]},{name:'Pos 3 · perkiraan',coordinates:[116.481,-8.391]},{name:'Pos 4 · perkiraan',coordinates:[116.464,-8.397]},{name:'Pelawangan Sembalun',coordinates:[116.453,-8.396]},{name:'Puncak Rinjani · 3.726 mdpl',coordinates:[116.4578,-8.4119],summit:true}]
+                },
+                senaru: {
+                    summary: 'Senaru → Pelawangan Senaru → Danau Segara Anak → Puncak Rinjani',
+                    coordinates: [[116.397,-8.303],[116.398,-8.326],[116.394,-8.348],[116.391,-8.369],[116.386,-8.386],[116.389,-8.400],[116.398,-8.414],[116.414,-8.419],[116.432,-8.416],[116.447,-8.412],[116.4578,-8.4119]],
+                    stops: [{name:'Senaru',coordinates:[116.397,-8.303]},{name:'Jebak Gawah · perkiraan',coordinates:[116.398,-8.319]},{name:'Pos Ekstra · perkiraan',coordinates:[116.396,-8.333]},{name:'Pos I · perkiraan',coordinates:[116.394,-8.347]},{name:'Pos 2 · perkiraan',coordinates:[116.391,-8.361]},{name:'Pos 2 Ekstra · perkiraan',coordinates:[116.389,-8.374]},{name:'Pos 3 · perkiraan',coordinates:[116.386,-8.386]},{name:'Pos 3 Ekstra · perkiraan',coordinates:[116.388,-8.398]},{name:'Pos 4 (Cemara Lima) · perkiraan',coordinates:[116.393,-8.406]},{name:'Pelawangan Senaru',coordinates:[116.386,-8.386]},{name:'Danau Segara Anak',coordinates:[116.398,-8.414]},{name:'Puncak Rinjani · 3.726 mdpl',coordinates:[116.4578,-8.4119],summit:true}]
+                },
+                torean: {
+                    summary: 'Torean → Air Terjun Penimbungan → Danau Segara Anak',
+                    coordinates: [[116.363,-8.286],[116.369,-8.310],[116.376,-8.332],[116.383,-8.351],[116.389,-8.371],[116.393,-8.391],[116.397,-8.410],[116.400,-8.417]],
+                    stops: [{name:'Torean',coordinates:[116.363,-8.286]},{name:'Pos 1 · perkiraan',coordinates:[116.369,-8.310]},{name:'Pos 2 · perkiraan',coordinates:[116.376,-8.332]},{name:'Air Terjun Penimbungan',coordinates:[116.383,-8.351]},{name:'Pos 3 · perkiraan',coordinates:[116.389,-8.371]},{name:'Pos 4 · perkiraan',coordinates:[116.393,-8.391]},{name:'Danau Segara Anak',coordinates:[116.400,-8.417]}]
+                },
+                timbanuh: {
+                    summary: 'Timbanuh → Pelawangan Timbanuh',
+                    coordinates: [[116.386,-8.581],[116.389,-8.558],[116.393,-8.536],[116.397,-8.514],[116.400,-8.491],[116.402,-8.470]],
+                    stops: [{name:'Timbanuh',coordinates:[116.386,-8.581]},{name:'Pos 1 · perkiraan',coordinates:[116.389,-8.558]},{name:'Pos 2 · perkiraan',coordinates:[116.393,-8.536]},{name:'Pos 3 · perkiraan',coordinates:[116.397,-8.514]},{name:'Pos 4 · perkiraan',coordinates:[116.400,-8.491]},{name:'Pelawangan Timbanuh',coordinates:[116.402,-8.470]}]
+                },
+                aikberik: {
+                    summary: 'Aik Berik → Plawangan Aik Berik / Kondo-Sangkareang',
+                    coordinates: [[116.286,-8.558],[116.307,-8.542],[116.327,-8.524],[116.346,-8.504],[116.361,-8.483],[116.379,-8.460]],
+                    stops: [{name:'Aik Berik',coordinates:[116.286,-8.558]},{name:'Pos 1 · perkiraan',coordinates:[116.307,-8.542]},{name:'Pos 2 · perkiraan',coordinates:[116.327,-8.524]},{name:'Pos 3 · perkiraan',coordinates:[116.346,-8.504]},{name:'Pos 4 · perkiraan',coordinates:[116.361,-8.483]},{name:'Pelawangan Aik Berik · perkiraan',coordinates:[116.369,-8.472]},{name:'Kondo-Sangkareang',coordinates:[116.379,-8.460],summit:true}]
+                },
+                tetebatu: {
+                    summary: 'Tetebatu → Kondo-Sangkareang → Aik Berik',
+                    coordinates: [[116.425,-8.552],[116.417,-8.531],[116.408,-8.510],[116.399,-8.489],[116.389,-8.470],[116.379,-8.460],[116.359,-8.484],[116.339,-8.508],[116.319,-8.532],[116.297,-8.551]],
+                    stops: [{name:'Tetebatu',coordinates:[116.425,-8.552]},{name:'Pos 1 · perkiraan',coordinates:[116.417,-8.531]},{name:'Pos 2 · perkiraan',coordinates:[116.408,-8.510]},{name:'Pos 3 · perkiraan',coordinates:[116.399,-8.489]},{name:'Pos 4 · perkiraan',coordinates:[116.389,-8.470]},{name:'Kondo-Sangkareang',coordinates:[116.379,-8.460],summit:true},{name:'Pos 1 arah Aik Berik · perkiraan',coordinates:[116.359,-8.484]},{name:'Pos 2 arah Aik Berik · perkiraan',coordinates:[116.339,-8.508]},{name:'Pos 3 arah Aik Berik · perkiraan',coordinates:[116.319,-8.532]},{name:'Aik Berik',coordinates:[116.297,-8.551]}]
+                }
+            };
+            if (isKerinci) routes = {
+                kersiktuo: {
+                    summary: 'Pintu Rimba (R10) → Pos 1–3 → Shelter 1–3 → Tugu Yudha → Puncak Kerinci',
+                    coordinates: [[101.2594,-1.7474],[101.2603,-1.7407],[101.2604,-1.7349],[101.2623,-1.7290],[101.2636,-1.7204],[101.2680,-1.7098],[101.2673,-1.7058],[101.2642,-1.6993],[101.2645,-1.6971]],
+                    stops: [
+                        {name:'Pintu Rimba / R10',coordinates:[101.2594,-1.7474]},
+                        {name:'Pos 1 · Bangku Panjang · ~1.911 mdpl',coordinates:[101.2603,-1.7407]},
+                        {name:'Pos 2 · Batu Lumut · ~2.022 mdpl',coordinates:[101.2604,-1.7349]},
+                        {name:'Pos 3 · Pondok Panorama · ~2.204 mdpl',coordinates:[101.2623,-1.7290]},
+                        {name:'Shelter 1 · ~2.499 mdpl',coordinates:[101.2636,-1.7204]},
+                        {name:'Shelter 2 · ~3.051 mdpl',coordinates:[101.2680,-1.7098]},
+                        {name:'Shelter 3 · ~3.277 mdpl',coordinates:[101.2673,-1.7058]},
+                        {name:'Tugu Yudha · ~3.676 mdpl',coordinates:[101.2642,-1.6993]},
+                        {name:'Puncak Kerinci · 3.805 mdpl',coordinates:[101.2645,-1.6971],summit:true}
+                    ]
+                },
+                bukitbontak: {
+                    summary: 'Bukit Bontak / Danau Bontak → Pos Andalas → Camp Baneo → Camp Tapir → Puncak → Kersik Tuo',
+                    coordinates: [[101.2530,-1.6194],[101.2415,-1.6217],[101.2353,-1.6381],[101.2324,-1.6450],[101.2309,-1.6689],[101.2430,-1.6856],[101.2533,-1.6908],[101.2566,-1.6929],[101.2601,-1.6963],[101.2645,-1.6971],[101.2642,-1.6993],[101.2673,-1.7055],[101.2680,-1.7098],[101.2636,-1.7204],[101.2623,-1.7290],[101.2604,-1.7349],[101.2603,-1.7407],[101.2594,-1.7474]],
+                    stops: [
+                        {name:'Camping Ground Danau Bontak',coordinates:[101.2530,-1.6194]},
+                        {name:'Pos Andalas · ~1,7 km dari awal',coordinates:[101.2415,-1.6217]},
+                        {name:'Pos Air Terjun Beringin',coordinates:[101.2353,-1.6381]},
+                        {name:'Pos Kambing',coordinates:[101.2324,-1.6450]},
+                        {name:'Camp Baneo / Borneo',coordinates:[101.2309,-1.6689]},
+                        {name:'Camp Tapir',coordinates:[101.2430,-1.6856]},
+                        {name:'Camp Cantigi',coordinates:[101.2533,-1.6908]},
+                        {name:'Camp Cadas',coordinates:[101.2566,-1.6929]},
+                        {name:'Puncak Bayangan',coordinates:[101.2601,-1.6963]},
+                        {name:'Puncak Kerinci · ~14,1 km dari awal · 3.805 mdpl',coordinates:[101.2645,-1.6971],summit:true},
+                        {name:'Tugu Yudha',coordinates:[101.2642,-1.6993]},
+                        {name:'Shelter 3',coordinates:[101.2673,-1.7058]},
+                        {name:'Shelter 2',coordinates:[101.2680,-1.7098]},
+                        {name:'Shelter 1',coordinates:[101.2636,-1.7204]},
+                        {name:'Pos 3',coordinates:[101.2623,-1.7290]},
+                        {name:'Pos 2',coordinates:[101.2604,-1.7349]},
+                        {name:'Pos 1',coordinates:[101.2603,-1.7407]},
+                        {name:'Akhir trek Kersik Tuo',coordinates:[101.2594,-1.7474]}
+                    ]
+                }
+            };
+            if (isCarstensz) routes = {
+                normal: {
+                    summary: 'Yellow Valley Base Camp → kaki North Face → summit ridge → Puncak Jaya (rute normal / Harrer)',
+                    coordinates: [[137.15610,-4.07250],[137.1548,-4.0750],[137.1555,-4.0770],[137.1570,-4.0782],[137.15947,-4.07883]],
+                    stops: [{name:'Yellow Valley Base Camp · ±4.285 mdpl',coordinates:[137.15610,-4.07250]},{name:'Kaki North Face · ilustrasi',coordinates:[137.1548,-4.0750]},{name:'North Face · pendakian teknis · ilustrasi',coordinates:[137.1555,-4.0770]},{name:'Punggungan summit · ilustrasi',coordinates:[137.1570,-4.0782]},{name:'Puncak Jaya · 4.884 mdpl',coordinates:[137.15947,-4.07883],summit:true}]
+                },
+                eastRidge: {
+                    summary: 'Yellow Valley Base Camp → East Ridge → Puncak Jaya (ilustrasi rute teknis)',
+                    coordinates: [[137.15610,-4.07250],[137.1590,-4.0742],[137.1620,-4.0764],[137.1612,-4.0782],[137.15947,-4.07883]],
+                    stops: [{name:'Yellow Valley Base Camp · ±4.285 mdpl',coordinates:[137.15610,-4.07250]},{name:'Arah East Ridge · ilustrasi',coordinates:[137.1590,-4.0742]},{name:'East Ridge · jalur teknis · ilustrasi',coordinates:[137.1620,-4.0764]},{name:'Punggungan summit · ilustrasi',coordinates:[137.1612,-4.0782]},{name:'Puncak Jaya · 4.884 mdpl',coordinates:[137.15947,-4.07883],summit:true}]
+                },
+                americanDirect: {
+                    summary: 'Yellow Valley Base Camp → North Face langsung → Puncak Jaya (ilustrasi rute teknis)',
+                    coordinates: [[137.15610,-4.07250],[137.1550,-4.0745],[137.1561,-4.0760],[137.1576,-4.0775],[137.15947,-4.07883]],
+                    stops: [{name:'Yellow Valley Base Camp · ±4.285 mdpl',coordinates:[137.15610,-4.07250]},{name:'Approach North Face · ilustrasi',coordinates:[137.1550,-4.0745]},{name:'American Direct · jalur teknis · ilustrasi',coordinates:[137.1561,-4.0760]},{name:'Punggungan summit · ilustrasi',coordinates:[137.1576,-4.0775]},{name:'Puncak Jaya · 4.884 mdpl',coordinates:[137.15947,-4.07883],summit:true}]
+                }
+            };
+            if (isSemeru) routes = {
+                ranuKumbolo: {
+                    summary: 'Ranupani → Pos 1 → Pos 2 → Pos 3 → Pos 4 → Ranu Kumbolo · batas akses saat ini',
+                    coordinates: [[112.94694,-8.01194],[112.9428,-8.0180],[112.9386,-8.0240],[112.9340,-8.0300],[112.9280,-8.0370],[112.9233,-8.0468]],
+                    stops: [{name:'Ranupani · 2.109 mdpl',coordinates:[112.94694,-8.01194]},{name:'Pos 1 · 2.284 mdpl · perkiraan pin',coordinates:[112.9428,-8.0180]},{name:'Pos 2 · 2.346 mdpl · perkiraan pin',coordinates:[112.9386,-8.0240]},{name:'Pos 3 · 2.426 mdpl · perkiraan pin',coordinates:[112.9340,-8.0300]},{name:'Pos 4 · 2.447 mdpl · perkiraan pin',coordinates:[112.9280,-8.0370]},{name:'Ranu Kumbolo · 2.382 mdpl · batas akses',coordinates:[112.9233,-8.0468]}]
+                },
+                mahameruClosed: {
+                    closed: true,
+                    summary: 'Rute historis: Ranupani → Ranu Kumbolo → Oro-oro Ombo → Kalimati → Arcopodo → Mahameru · TERTUTUP',
+                    coordinates: [[112.94694,-8.01194],[112.9428,-8.0180],[112.9386,-8.0240],[112.9340,-8.0300],[112.9280,-8.0370],[112.9233,-8.0468],[112.9140,-8.0450],[112.9080,-8.0520],[112.9090,-8.0680],[112.9140,-8.0850],[112.9180,-8.0980],[112.9200,-8.1040],[112.9220,-8.1080]],
+                    stops: [{name:'Ranupani · 2.109 mdpl',coordinates:[112.94694,-8.01194]},{name:'Pos 1 · perkiraan pin',coordinates:[112.9428,-8.0180]},{name:'Pos 2 · perkiraan pin',coordinates:[112.9386,-8.0240]},{name:'Pos 3 · perkiraan pin',coordinates:[112.9340,-8.0300]},{name:'Pos 4 · perkiraan pin',coordinates:[112.9280,-8.0370]},{name:'Ranu Kumbolo · batas akses saat ini',coordinates:[112.9233,-8.0468]},{name:'Oro-oro Ombo · tertutup',coordinates:[112.9140,-8.0450]},{name:'Cemoro Kandang · tertutup',coordinates:[112.9080,-8.0520]},{name:'Jambangan · tertutup',coordinates:[112.9090,-8.0680]},{name:'Kalimati · tertutup',coordinates:[112.9140,-8.0850]},{name:'Arcopodo · tertutup',coordinates:[112.9180,-8.0980]},{name:'Cemoro Tunggal · tertutup',coordinates:[112.9200,-8.1040]},{name:'Puncak Mahameru · tertutup · 3.676 mdpl',coordinates:[112.922,-8.108],summit:true}]
+                }
+            };
+            if (isMerbabu) routes = {
+                selo: { summary:'Selo → Pos 1 → Pos 2 → Pos 3 → Sabana 1 → Sabana 2 → Puncak Triangulasi / Kenteng Songo', coordinates:[[110.4595,-7.4836],[110.4550,-7.4765],[110.4500,-7.4705],[110.4460,-7.4655],[110.4420,-7.4600],[110.4390,-7.4550],[110.4400,-7.4535]], stops:[{name:'Basecamp Selo · perkiraan pin',coordinates:[110.4595,-7.4836]},{name:'Pos 1 · perkiraan pin',coordinates:[110.4550,-7.4765]},{name:'Pos Bayangan 2 · perkiraan pin',coordinates:[110.4525,-7.4735]},{name:'Pos 2 · perkiraan pin',coordinates:[110.4500,-7.4705]},{name:'Pos 3 · Batu Tulis · perkiraan pin',coordinates:[110.4460,-7.4655]},{name:'Sabana 1 · Pos 4 · perkiraan pin',coordinates:[110.4420,-7.4600]},{name:'Sabana 2 · Pos 5 · perkiraan pin',coordinates:[110.4390,-7.4550]},{name:'Puncak Kenteng Songo',coordinates:[110.4385,-7.4540],summit:true},{name:'Puncak Triangulasi · 3.145 mdpl',coordinates:[110.4400,-7.4535],summit:true}] },
+                suwanting: { summary:'Suwanting → Pos 1 Sanggar → Pos 2 Lawu → Lembah Manding → Sabana → Puncak', coordinates:[[110.4010,-7.4930],[110.4070,-7.4860],[110.4120,-7.4780],[110.4190,-7.4700],[110.4270,-7.4630],[110.4340,-7.4580],[110.4400,-7.4535]], stops:[{name:'Basecamp Suwanting · perkiraan pin',coordinates:[110.4010,-7.4930]},{name:'Pos 1 Sanggar · perkiraan pin',coordinates:[110.4070,-7.4860]},{name:'Pos 2 Lawu · perkiraan pin',coordinates:[110.4120,-7.4780]},{name:'Lembah Manding · perkiraan pin',coordinates:[110.4190,-7.4700]},{name:'Pos 3 · Sabana · perkiraan pin',coordinates:[110.4270,-7.4630]},{name:'Puncak Syarif',coordinates:[110.4370,-7.4550],summit:true},{name:'Kenteng Songo / Triangulasi · 3.145 mdpl',coordinates:[110.4400,-7.4535],summit:true}] },
+                thekelan: { summary:'Thekelan → Pos Pending → Pos Pereng Putih → Pos Gumuk Menthul → Pemancar → Puncak', coordinates:[[110.4140,-7.4325],[110.4180,-7.4365],[110.4220,-7.4410],[110.4270,-7.4450],[110.4320,-7.4490],[110.4360,-7.4520],[110.4400,-7.4535]], stops:[{name:'Basecamp Thekelan · perkiraan pin',coordinates:[110.4140,-7.4325]},{name:'Pos Bayangan Shelter 1 · perkiraan pin',coordinates:[110.4180,-7.4365]},{name:'Pos 1 Pending · perkiraan pin',coordinates:[110.4220,-7.4410]},{name:'Pos 2 Pereng Putih · perkiraan pin',coordinates:[110.4270,-7.4450]},{name:'Pos 3 Gumuk Menthul · perkiraan pin',coordinates:[110.4320,-7.4490]},{name:'Pemancar / Watu Gubug · perkiraan pin',coordinates:[110.4360,-7.4520]},{name:'Puncak Triangulasi · 3.145 mdpl',coordinates:[110.4400,-7.4535],summit:true}] },
+                wekas: { summary:'Wekas → Pos Tegal Arum → Pos Kedokan → Pos Kergo Pasar → Helipad → Puncak', coordinates:[[110.4141,-7.4323],[110.4180,-7.4365],[110.4230,-7.4410],[110.4290,-7.4450],[110.4340,-7.4490],[110.4370,-7.4510],[110.4400,-7.4535]], stops:[{name:'Basecamp Wekas · perkiraan pin',coordinates:[110.4141,-7.4323]},{name:'Bayangan 1 · perkiraan pin',coordinates:[110.4180,-7.4365]},{name:'Pos 1 Tegal Arum · perkiraan pin',coordinates:[110.4230,-7.4410]},{name:'Pos 2 Kedokan · perkiraan pin',coordinates:[110.4290,-7.4450]},{name:'Pos 3 Kergo Pasar · perkiraan pin',coordinates:[110.4340,-7.4490]},{name:'Pos 4 Lempong Sampang · Helipad · perkiraan pin',coordinates:[110.4370,-7.4510]},{name:'Puncak Triangulasi · 3.145 mdpl',coordinates:[110.4400,-7.4535],summit:true}] },
+                cuntel: { summary:'Cuntel → Pos 1 Watu Putut → Pos 2 → Pos 3 → Sabana → Puncak', coordinates:[[110.4330,-7.4300],[110.4350,-7.4350],[110.4360,-7.4400],[110.4370,-7.4450],[110.4380,-7.4490],[110.4400,-7.4535]], stops:[{name:'Basecamp Cuntel · perkiraan pin',coordinates:[110.4330,-7.4300]},{name:'Pos Bayangan 2 Gumuk · perkiraan pin',coordinates:[110.4350,-7.4350]},{name:'Pos 1 Watu Putut · perkiraan pin',coordinates:[110.4360,-7.4400]},{name:'Pos 2 Pereng Putih · perkiraan pin',coordinates:[110.4370,-7.4450]},{name:'Pos 3 Gumuk Menthul · perkiraan pin',coordinates:[110.4380,-7.4490]},{name:'Puncak Triangulasi · 3.145 mdpl',coordinates:[110.4400,-7.4535],summit:true}] }
+            };
+            if (isLatimojong) routes = {
+                karangan: {
+                    summary:'Basecamp Karangan → Pos 1–7 → Telaga kecil → Puncak Rantemario',
+                    coordinates:[[119.9900,-3.4260],[119.9930,-3.4210],[119.9960,-3.4160],[119.9990,-3.4110],[120.0020,-3.4060],[120.0060,-3.4010],[120.0090,-3.3960],[120.0120,-3.3910],[120.0150,-3.3860],[120.0180,-3.3810]],
+                    stops:[{name:'Basecamp Karangan · ±1.415 mdpl · pin perkiraan',coordinates:[119.9900,-3.4260]},{name:'Pos 1 Buntu Kaciling · ±1.750 mdpl',coordinates:[119.9930,-3.4210]},{name:'Pos 2 Goa Sarung Pakpak · ±1.864 mdpl · sumber air',coordinates:[119.9960,-3.4160]},{name:'Pos 3 Lantang Nase · ±2.020 mdpl',coordinates:[119.9990,-3.4110]},{name:'Pos 4 Buntu Lebu · ±2.250 mdpl',coordinates:[120.0020,-3.4060]},{name:'Pos 5 Soloh Tama · ±2.600 mdpl · area camp / sumber air',coordinates:[120.0060,-3.4010]},{name:'Pos 6 Buntu Latimojong · ±2.835 mdpl',coordinates:[120.0090,-3.3960]},{name:'Pos 7 Kolong Buntu · ±3.200 mdpl · sumber air',coordinates:[120.0120,-3.3910]},{name:'Telaga kecil · ±3.260 mdpl',coordinates:[120.0150,-3.3860]},{name:'Puncak Rantemario · 3.478 mdpl',coordinates:[120.0180,-3.3810],summit:true}]
+                }
+            };
+            if (isLeuser) routes = {
+                kedah: {
+                    summary:'Kedah → Simpang Air → Angkasan → Lintasan Badak → Blang Beke → Kolam Badak → Bipak Kaleng → Lapangan Bola → tiga puncak',
+                    coordinates:[[97.2571,3.9890],[97.2500,3.9630],[97.2420,3.9410],[97.2350,3.9180],[97.2290,3.8950],[97.2240,3.8710],[97.2180,3.8470],[97.2140,3.8230],[97.2220,3.8010],[97.2140,3.7930],[97.21928,3.79758]],
+                    stops:[{name:'Kantor Resort / Basecamp Kedah · pin perkiraan',coordinates:[97.2571,3.9890]},{name:'Simpang Air · Hari 1 · ±5,5 km',coordinates:[97.2500,3.9630]},{name:'Puncak Angkasan · Hari 2 · ±4,5 km',coordinates:[97.2420,3.9410],summit:true},{name:'Lintasan Badak · Hari 3 · ±5,5 km',coordinates:[97.2350,3.9180]},{name:'Blang Beke / Padang Rumput · Hari 4 · ±7 km',coordinates:[97.2290,3.8950]},{name:'Kolam Badak · Hari 5 · ±6 km',coordinates:[97.2240,3.8710]},{name:'Bipak Kaleng · Hari 6 · ±8 km',coordinates:[97.2180,3.8470]},{name:'Lapangan Bola · Hari 7 · ±8,5 km',coordinates:[97.2140,3.8230]},{name:'Puncak Loser · lokasi perkiraan',coordinates:[97.2220,3.8010],summit:true},{name:'Puncak Tanpa Nama · lokasi perkiraan',coordinates:[97.2140,3.7930],summit:true},{name:'Puncak Leuser · 3.466 mdpl · koordinat puncak perkiraan',coordinates:[97.21928,3.79758],summit:true}]
+                }
+            };
+            if (isSlamet) routes = {
+                bambangan:{summary:'Bambangan → Pos 1–7 → batas aman pendakian',coordinates:[[109.226,-7.245],[109.225,-7.247],[109.224,-7.249],[109.223,-7.251],[109.222,-7.253],[109.221,-7.255],[109.220,-7.257]],stops:[{name:'Basecamp Bambangan · ±1.510 mdpl',coordinates:[109.226,-7.245]},{name:'Pos 1 Pondok Gembirung · ±1.947 mdpl',coordinates:[109.225,-7.247]},{name:'Pos 2 Pondok Walang · ±2.265 mdpl',coordinates:[109.224,-7.249]},{name:'Pos 3 Pondok Cemara · ±2.511 mdpl',coordinates:[109.223,-7.251]},{name:'Pos 4 Samaranthu · ±2.686 mdpl',coordinates:[109.222,-7.252]},{name:'Pos 5 Samyang Rangkah · ±2.821 mdpl',coordinates:[109.2215,-7.253]},{name:'Pos 6 Samyang Ketebonan · ±2.908 mdpl',coordinates:[109.221,-7.254]},{name:'Pos 7 · ±3.057 mdpl',coordinates:[109.2205,-7.255]},{name:'Batas aman ±2 km dari kawah · bukan puncak',coordinates:[109.220,-7.257],summit:true}]},
+                dipajaya:{summary:'Dipajaya → pos jalur Dipajaya → bergabung dengan Bambangan → batas aman',coordinates:[[109.224,-7.229],[109.223,-7.234],[109.222,-7.239],[109.222,-7.244],[109.222,-7.249],[109.220,-7.257]],stops:[{name:'Basecamp Dipajaya · ±1.590 mdpl',coordinates:[109.224,-7.229]},{name:'Pos 1 Dipajaya · pin perkiraan',coordinates:[109.223,-7.234]},{name:'Pos 2 Dipajaya · jalur bertemu Bambangan',coordinates:[109.222,-7.239]},{name:'Pos 3 Pondok Cemara · perkiraan pin',coordinates:[109.222,-7.244]},{name:'Pos 5 Samyang Rangkah · perkiraan pin',coordinates:[109.222,-7.249]},{name:'Batas aman ±2 km dari kawah · bukan puncak',coordinates:[109.220,-7.257],summit:true}]},
+                guci:{summary:'Guci Permadi → Pos Blakbak → Pos Rimpakan → batas aman',coordinates:[[109.169,-7.186],[109.178,-7.195],[109.188,-7.205],[109.198,-7.216],[109.207,-7.227],[109.214,-7.242]],stops:[{name:'Basecamp Guci Permadi · ±1.247 mdpl',coordinates:[109.169,-7.186]},{name:'Pos 1 Blakbak · ±1.696 mdpl',coordinates:[109.178,-7.195]},{name:'Pos 2 Rimpakan · ±2.057 mdpl',coordinates:[109.188,-7.205]},{name:'Pos 3–5 · nama/lokasi bervariasi di peta jalur',coordinates:[109.198,-7.216]},{name:'Batas aman ±2 km dari kawah · bukan puncak',coordinates:[109.214,-7.242],summit:true}]},
+                baturraden:{summary:'Baturraden Radenpala → Pos 1–5 → batas aman',coordinates:[[109.224,-7.323],[109.223,-7.311],[109.222,-7.298],[109.221,-7.285],[109.220,-7.271],[109.220,-7.257]],stops:[{name:'Basecamp Radenpala · ±682 mdpl',coordinates:[109.224,-7.323]},{name:'Pos 1 · ±1.050 mdpl',coordinates:[109.223,-7.311]},{name:'Pos 2 · ±1.508 mdpl',coordinates:[109.222,-7.298]},{name:'Pos 3 · ±1.915 mdpl',coordinates:[109.221,-7.285]},{name:'Pos 4 · ±2.527 mdpl',coordinates:[109.2205,-7.271]},{name:'Pos 5 · ±2.885 mdpl',coordinates:[109.220,-7.265]},{name:'Batas aman ±2 km dari kawah · bukan puncak',coordinates:[109.220,-7.257],summit:true}]}
+            };
+            if (isSumbing) routes = {
+                garung:{summary:'Garung → Pos Malim → Pos Gatakan → Zoro → Puncak Rajawali',coordinates:[[110.024,-7.338],[110.032,-7.347],[110.041,-7.357],[110.051,-7.367],[110.062,-7.377],[110.0712,-7.3836]],stops:[{name:'Basecamp Garung · ±1.400 mdpl',coordinates:[110.024,-7.338]},{name:'Pos 1 Malim · ±1.922 mdpl',coordinates:[110.032,-7.347]},{name:'Pos 2 Gatakan · ±2.235 mdpl',coordinates:[110.041,-7.357]},{name:'Camp Gajah / jalur puncak · perkiraan pin',coordinates:[110.051,-7.367]},{name:'Pos 3 Zoro · ±2.860 mdpl',coordinates:[110.062,-7.377]},{name:'Puncak Rajawali · 3.371 mdpl',coordinates:[110.0712,-7.3836],summit:true}]},
+                bowongso:{closed:true,summary:'Bowongso → Pos Taman Asmara → Pos Bogel → Pos 3 → Puncak Rajawali',coordinates:[[110.004,-7.369],[110.016,-7.372],[110.029,-7.376],[110.043,-7.379],[110.057,-7.382],[110.0712,-7.3836]],stops:[{name:'Basecamp Bowongso · ±1.405 mdpl',coordinates:[110.004,-7.369]},{name:'Pos 1 Taman Asmara · ±2.030 mdpl',coordinates:[110.016,-7.372]},{name:'Pos 2 Bogel · ±2.400 mdpl',coordinates:[110.029,-7.376]},{name:'Pos 3 · pin perkiraan',coordinates:[110.043,-7.379]},{name:'Puncak Buntu · ±3.308 mdpl',coordinates:[110.057,-7.382]},{name:'Puncak Rajawali · 3.371 mdpl',coordinates:[110.0712,-7.3836],summit:true}]},
+                butuh:{closed:true,summary:'Butuh Kaliangkrik → pos jalur → Puncak Rajawali',coordinates:[[110.035,-7.399],[110.043,-7.397],[110.051,-7.394],[110.058,-7.391],[110.065,-7.388],[110.0712,-7.3836]],stops:[{name:'Basecamp Butuh · ±1.708 mdpl',coordinates:[110.035,-7.399]},{name:'Pos 1 · pin perkiraan',coordinates:[110.043,-7.397]},{name:'Pos 2 · pin perkiraan',coordinates:[110.051,-7.394]},{name:'Pertemuan jalur Mangli/Butuh · perkiraan',coordinates:[110.058,-7.391]},{name:'Puncak Rajawali · 3.371 mdpl',coordinates:[110.0712,-7.3836],summit:true}]},
+                cepit:{summary:'Cepit → Pos Aula → Shondo → Lamtoro → Batu Kasur → Puncak Rajawali',coordinates:[[110.091,-7.329],[110.086,-7.340],[110.081,-7.351],[110.078,-7.362],[110.075,-7.373],[110.0712,-7.3836]],stops:[{name:'Basecamp Cepit · ±1.280 mdpl',coordinates:[110.091,-7.329]},{name:'Pos 1 Aula · ±1.815 mdpl',coordinates:[110.086,-7.340]},{name:'Pos Bayangan · ±1.917 mdpl',coordinates:[110.084,-7.344]},{name:'Pos 2 Shondo · ±2.100 mdpl',coordinates:[110.081,-7.351]},{name:'Pos 3 Lamtoro · ±2.362 mdpl',coordinates:[110.078,-7.362]},{name:'Pos 4 Batu Kasur · ±2.713 mdpl',coordinates:[110.075,-7.373]},{name:'Puncak Rajawali · 3.371 mdpl',coordinates:[110.0712,-7.3836],summit:true}]},
+                banaran:{summary:'Banaran → Pos Kongsen → Siruwet → Camp 3 → Cepogo → Puncak Rajawali',coordinates:[[110.102,-7.405],[110.096,-7.400],[110.090,-7.395],[110.084,-7.391],[110.078,-7.387],[110.0712,-7.3836]],stops:[{name:'Basecamp Banaran · ±1.128 mdpl',coordinates:[110.102,-7.405]},{name:'Pos 1 Kongsen · ±1.755 mdpl',coordinates:[110.096,-7.400]},{name:'Pos 2 Siruwet · ±2.227 mdpl',coordinates:[110.090,-7.395]},{name:'Camp 3 · ±2.613 mdpl',coordinates:[110.084,-7.391]},{name:'Pos 4 Cepogo · ±2.985 mdpl',coordinates:[110.078,-7.387]},{name:'Puncak Rajawali · 3.371 mdpl',coordinates:[110.0712,-7.3836],summit:true}]}
+            };
+            let routeDetails = {
+                sembalun: { distance: '26,4 km pulang-pergi', basis: 'Acuan total jalur Sembalun–puncak pulang-pergi dari dokumen TNGR. Pin Pos 1–4 adalah perkiraan visual; jarak per pos dan koordinat pastinya belum terverifikasi.', stops: ['Pintu masuk Sembalun','Pos 1 (pin perkiraan)','Pos 2 (pin perkiraan)','Pos 3 (pin perkiraan)','Pos 4 (pin perkiraan)','Pelawangan Sembalun','Puncak Rinjani'] },
+                senaru: { distance: '31,7 km ke Sembalun via puncak', basis: 'Acuan rute lintas Senaru–puncak–Sembalun dari dokumen TNGR; jalur Senaru saat ini ditutup sementara. Jarak tiap pos belum tersedia terverifikasi.', stops: ['Pintu masuk Senaru','Jebak Gawah','Pos Ekstra','Pos I','Pos 2','Pos 2 Ekstra','Pos 3','Pos 3 Ekstra','Pos 4 (Cemara Lima)','Pelawangan Senaru','Danau Segara Anak','Puncak Rinjani'] },
+                torean: { distance: '18,37 km ke Senaru via danau', basis: 'Acuan total rute Torean–Segara Anak–Senaru dari dokumen TNGR; jalur Torean saat ini ditutup sementara. Jarak tiap pos belum tersedia terverifikasi.', stops: ['Pintu masuk Torean','Air Terjun Penimbungan','Danau Segara Anak','Jalur keluar Senaru'] },
+                timbanuh: { distance: '10,5 km ke Pelawangan', basis: 'Acuan total rute Timbanuh–Pelawangan dari dokumen TNGR; jarak tiap pos belum tersedia terverifikasi.', stops: ['Pintu masuk Timbanuh','Pos-pos jalur Timbanuh (nama/lokasi resmi belum terverifikasi)','Pelawangan Timbanuh'] },
+                aikberik: { distance: '10,47 km ke puncak kedua', basis: 'Acuan total Aik Berik–Pelawangan Aik Berik/puncak kedua dari dokumen TNGR; jarak tiap pos belum tersedia terverifikasi.', stops: ['Pintu masuk Aik Berik','Pos-pos jalur Aik Berik (nama/lokasi resmi belum terverifikasi)','Pelawangan Aik Berik / Kondo-Sangkareang'] },
+                tetebatu: { distance: '18,37 km ke Aik Berik', basis: 'Acuan total lintas Tetebatu–Kondo-Sangkareang–Aik Berik dari dokumen TNGR; jarak tiap pos belum tersedia terverifikasi.', stops: ['Pintu masuk Tetebatu','Pos-pos jalur Tetebatu (nama/lokasi resmi belum terverifikasi)','Kondo-Sangkareang','Jalur keluar Aik Berik'] }
+            };
+            if (isKerinci) routeDetails = {
+                kersiktuo: { distance: 'Umumnya 2 hari 1 malam', basis: 'TNKS menyebut 10–12 jam menuju puncak dan biasanya ditempuh 2 hari 1 malam dari Kersik Tuo. Nama pos dan elevasi mengacu peta jalur; pin lokasi merupakan perkiraan dari peta waypoint, bukan trek GPS.', stops: ['Pintu Rimba / R10','Pos 1 · Bangku Panjang','Pos 2 · Batu Lumut','Pos 3 · Pondok Panorama','Shelter 1','Shelter 2','Shelter 3','Tugu Yudha','Puncak Kerinci · 3.805 mdpl'] },
+                bukitbontak: { distance: '±20,5 km lintas ke Kersik Tuo', basis: 'Jarak garis rute lapangan perkiraan dari Danau Bontak ke akhir trek Kersik Tuo; puncak sekitar km 14,1 dan Pos Andalas sekitar km 1,7. Titik/garis waypoint bersifat perkiraan, bukan navigasi GPS. TNKS menyebut jalur Solok Selatan sekitar 5 hari.', stops: ['Camping Ground Danau Bontak','Pos Andalas · ±1,7 km','Pos Air Terjun Beringin','Pos Kambing','Camp Baneo / Borneo','Camp Tapir','Camp Cantigi','Camp Cadas','Puncak Bayangan','Puncak Kerinci · ±14,1 km','Tugu Yudha','Shelter 3 → Shelter 2 → Shelter 1','Pos 3 → Pos 2 → Pos 1','Keluar melalui sisi Kersik Tuo'] }
+            };
+            if (isCarstensz) routeDetails = {
+                normal: { distance: '±12–15 jam naik-turun dari base camp', basis: 'Peta hanya memvisualisasikan pendekatan teknis lokal dari Yellow Valley. Titik antara adalah ilustrasi, bukan trek GPS. Rute pendekatan resmi dari wilayah Papua meliputi Ilaga/Beoga/Ugimba/Hitadipa, Sugapa, Tsinga, serta helikopter dari Timika; pendakian wajib melalui operator/pemandu dan izin yang berlaku.', stops: ['Yellow Valley Base Camp · sekitar 4.285 mdpl','Kaki North Face','North Face dan bagian panjat teknis','Punggungan summit','Puncak Jaya / Carstensz Pyramid · 4.884 mdpl'] },
+                eastRidge: { distance: 'Jarak rute teknis tidak tersedia', basis: 'Varian East Ridge ditampilkan sebagai skema lokasi, bukan jalur navigasi. Titik antara dan garis peta adalah ilustrasi; ikuti rencana operator resmi dan pemandu gunung.', stops: ['Yellow Valley Base Camp','East Ridge','Punggungan summit','Puncak Jaya / Carstensz Pyramid · 4.884 mdpl'] },
+                americanDirect: { distance: 'Jarak rute teknis tidak tersedia', basis: 'Varian American Direct ditampilkan sebagai skema lokasi, bukan jalur navigasi. Titik antara dan garis peta adalah ilustrasi; ikuti rencana operator resmi dan pemandu gunung.', stops: ['Yellow Valley Base Camp','North Face','American Direct','Punggungan summit','Puncak Jaya / Carstensz Pyramid · 4.884 mdpl'] }
+            };
+            if (isSemeru) routeDetails = {
+                ranuKumbolo: { distance: 'Batas perjalanan resmi: Ranu Kumbolo', basis: 'Pembukaan terbatas TNBTS saat ini hanya mengizinkan pendakian sampai Ranu Kumbolo. Pin Pos 1–4 adalah perkiraan posisi pada peta jalur, bukan koordinat GPS presisi.', stops: ['Ranupani','Pos 1','Pos 2','Pos 3','Pos 4','Ranu Kumbolo · batas akses saat ini'] },
+                mahameruClosed: { distance: 'Lanjutan ke Mahameru · tertutup', basis: 'Rute setelah Ranu Kumbolo ditampilkan untuk referensi peta saja. Pendakian ke Oro-oro Ombo, Kalimati, Arcopodo, dan puncak Mahameru tidak diizinkan pada pembukaan terbatas saat ini. Pin dan garis adalah perkiraan, bukan navigasi GPS.', stops: ['Ranupani','Pos 1–4','Ranu Kumbolo · batas akses resmi','Oro-oro Ombo · tertutup','Cemoro Kandang · tertutup','Jambangan · tertutup','Kalimati · tertutup','Arcopodo · tertutup','Cemoro Tunggal · tertutup','Mahameru · tertutup'] }
+            };
+            if (isMerbabu) routeDetails = {
+                selo: { distance:'±5,6 km satu arah', basis:'Perkiraan jarak jalur dari peta pendakian; titik pos dan garis pada peta ini merupakan perkiraan visual, bukan trek GPS. Merbabu memiliki lima jalur resmi; cek status registrasi dan pengumuman taman nasional sebelum berangkat.', stops:['Basecamp Selo','Pos 1','Pos Bayangan 2','Pos 2','Pos 3 / Batu Tulis','Sabana 1 / Pos 4','Sabana 2 / Pos 5','Kenteng Songo','Puncak Triangulasi · 3.145 mdpl'] },
+                suwanting: { distance:'±5,7 km satu arah', basis:'Perkiraan jarak jalur dari peta pendakian; titik pos dan garis pada peta ini merupakan perkiraan visual, bukan trek GPS. Cek status registrasi dan pengumuman taman nasional sebelum berangkat.', stops:['Basecamp Suwanting','Pos 1 Sanggar','Pos 2 Lawu','Lembah Manding','Sabana','Puncak Syarif','Kenteng Songo / Triangulasi · 3.145 mdpl'] },
+                thekelan: { distance:'±6,1 km satu arah', basis:'Perkiraan jarak jalur dari peta pendakian; titik pos dan garis pada peta ini merupakan perkiraan visual, bukan trek GPS. Cek status registrasi dan pengumuman taman nasional sebelum berangkat.', stops:['Basecamp Thekelan','Shelter 1','Pos 1 Pending','Pos 2 Pereng Putih','Pos 3 Gumuk Menthul','Pemancar / Watu Gubug','Puncak Triangulasi · 3.145 mdpl'] },
+                wekas: { distance:'±4,9 km satu arah', basis:'Perkiraan jarak jalur dari peta pendakian; titik pos dan garis pada peta ini merupakan perkiraan visual, bukan trek GPS. Cek status registrasi dan pengumuman taman nasional sebelum berangkat.', stops:['Basecamp Wekas','Pos Bayangan 1','Pos 1 Tegal Arum','Pos 2 Kedokan','Pos 3 Kergo Pasar','Pos 4 Lempong Sampang / Helipad','Puncak Triangulasi · 3.145 mdpl'] },
+                cuntel: { distance:'±6,4 km satu arah', basis:'Perkiraan jarak jalur dari peta pendakian; titik pos dan garis pada peta ini merupakan perkiraan visual, bukan trek GPS. Cek status registrasi dan pengumuman taman nasional sebelum berangkat.', stops:['Basecamp Cuntel','Pos Bayangan 2 Gumuk','Pos 1 Watu Putut','Pos 2 Pereng Putih','Pos 3 Gumuk Menthul','Puncak Triangulasi · 3.145 mdpl'] }
+            };
+            if (isLatimojong) routeDetails = {
+                karangan: { distance:'8,68 km sekali jalan · ±17,36 km pulang-pergi', basis:'Jarak naik 8,68 km dan elevasi puncak 3.478 mdpl mengikuti data jalur Karangan dari Muncak.id. Urutan Pos 1–7 dan elevasi antara mengacu peta topografi Rantemario/Latimojong edisi 2020; pin koordinat pada peta ini hanya perkiraan visual. Sumber peta mengingatkan akses dapat memerlukan izin dari pengelola lokal/pemilik lahan.', stops:['Basecamp Karangan','Pos 1 Buntu Kaciling · ±1.750 mdpl','Pos 2 Goa Sarung Pakpak · ±1.864 mdpl','Pos 3 Lantang Nase · ±2.020 mdpl','Pos 4 Buntu Lebu · ±2.250 mdpl','Pos 5 Soloh Tama · ±2.600 mdpl','Pos 6 Buntu Latimojong · ±2.835 mdpl','Pos 7 Kolong Buntu · ±3.200 mdpl','Telaga kecil · ±3.260 mdpl','Puncak Rantemario · 3.478 mdpl'] }
+            };
+            if (isLeuser) routeDetails = {
+                kedah: { distance:'±51 km sekali jalan · ±102 km pulang-pergi', basis:'Jalur Kedah adalah rute umum menuju Leuser dan dilaporkan sekitar 51 km sekali jalan. Titik camp mengikuti itinerary perjalanan; pin koordinat serta posisi tiga puncak pada peta adalah perkiraan skematis dan bukan trek GPS. Jalur hutan lebat ini hanya untuk ekspedisi dengan izin BB-TNGL dan pemandu terdaftar.', stops:['Resort Kedah / basecamp','Simpang Air · 5,5 km','Puncak Angkasan · 4,5 km dari Simpang Air','Lintasan Badak · 5,5 km','Blang Beke / Padang Rumput · 7 km','Kolam Badak · 6 km','Bipak Kaleng · 8 km','Lapangan Bola · 8,5 km','Puncak Loser · lokasi perkiraan','Puncak Tanpa Nama · lokasi perkiraan','Puncak Leuser · 3.466 mdpl'] }
+            };
+            if (isSlamet) routeDetails = {
+                bambangan:{distance:'Sampai batas aman kawah · sekitar Pos 9',basis:'Saat ini pendakian dibatasi di luar radius 2 km dari kawah. Peta tidak meneruskan jalur ke puncak. Jalur/pos lain pada peta topografi punya nama dan elevasi beragam; koordinat pin di sini perkiraan visual.',stops:['Basecamp Bambangan','Pos 1 Pondok Gembirung','Pos 2 Pondok Walang','Pos 3 Pondok Cemara','Pos 4 Samaranthu','Pos 5 Samyang Rangkah','Pos 6 Samyang Ketebonan','Pos 7','Batas aman ±2 km dari kawah']},
+                dipajaya:{distance:'Sampai batas aman kawah',basis:'Dipajaya bergabung dengan jalur Bambangan sebelum area atas. Peta berhenti sebelum radius kawah yang dilarang; pin dan garis merupakan perkiraan, bukan navigasi GPS.',stops:['Basecamp Dipajaya','Pos 1 Dipajaya','Pos 2 / pertemuan jalur Bambangan','Pos atas bersama Bambangan','Batas aman ±2 km dari kawah']},
+                guci:{distance:'Sampai batas aman kawah',basis:'Jalur Guci Permadi menuju lereng barat Slamet. Pos bernama mengikuti peta topografi; titik pin dan garis perkiraan. Pendakian tidak ditampilkan masuk radius 2 km kawah.',stops:['Basecamp Guci Permadi','Pos 1 Blakbak','Pos 2 Rimpakan','Pos 3–5','Batas aman ±2 km dari kawah']},
+                baturraden:{distance:'Sampai batas aman kawah',basis:'Jalur selatan melalui basecamp Radenpala. Elevasi pos mengacu peta topografi; koordinat pin perkiraan. Peta dibatasi sebelum radius kawah yang dilarang.',stops:['Basecamp Radenpala','Pos 1','Pos 2','Pos 3','Pos 4','Pos 5','Batas aman ±2 km dari kawah']}
+            };
+            if (isSumbing) routeDetails = {
+                garung:{distance:'±7 km naik',basis:'Jalur Garung via Pos Malim dan Gatakan; jarak perkiraan rute. Pin/garis adalah interpretasi peta topografi dan bukan navigasi GPS. Cek status basecamp sebelum berangkat.',stops:['Basecamp Garung','Pos 1 Malim · ±1.922 mdpl','Pos 2 Gatakan · ±2.235 mdpl','Camp Gajah / Zoro','Puncak Rajawali · 3.371 mdpl']},
+                bowongso:{distance:'±6,6 km naik',basis:'Jalur Bowongso via Taman Asmara dan Bogel. Terdapat laporan penutupan sementara di beberapa basecamp karena kebakaran; verifikasi status hari keberangkatan. Pin/garis perkiraan.',stops:['Basecamp Bowongso','Pos 1 Taman Asmara · ±2.030 mdpl','Pos 2 Bogel · ±2.400 mdpl','Pos 3','Puncak Buntu','Puncak Rajawali · 3.371 mdpl']},
+                butuh:{distance:'±5,6 km naik · ditandai tutup sementara',basis:'Status yang terpantau: ditutup sementara setelah kebakaran hutan. Rute ditampilkan untuk referensi peta saja; jangan digunakan sebelum pengelola mengumumkan pembukaan. Pin/garis perkiraan.',stops:['Basecamp Butuh','Pos 1 · pin perkiraan','Pos 2 · pin perkiraan','Pertemuan jalur Kaliangkrik','Puncak Rajawali · 3.371 mdpl']},
+                cepit:{distance:'±7,5 km naik',basis:'Jalur Cepit via Aula, Shondo, Lamtoro, dan Batu Kasur. Jarak dan elevasi mengacu ringkasan jalur; koordinat pin adalah perkiraan visual.',stops:['Basecamp Cepit','Pos 1 Aula · ±1.815 mdpl','Pos Bayangan · ±1.917 mdpl','Pos 2 Shondo · ±2.100 mdpl','Pos 3 Lamtoro · ±2.362 mdpl','Pos 4 Batu Kasur · ±2.713 mdpl','Puncak Rajawali · 3.371 mdpl']},
+                banaran:{distance:'±7,7 km naik',basis:'Jalur Banaran timur via Kongsen, Siruwet, Camp 3, dan Cepogo. Elevasi pos dari peta topografi; pin dan garis perkiraan visual.',stops:['Basecamp Banaran','Pos 1 Kongsen · ±1.755 mdpl','Pos 2 Siruwet · ±2.227 mdpl','Camp 3 · ±2.613 mdpl','Pos 4 Cepogo · ±2.985 mdpl','Puncak Rajawali · 3.371 mdpl']}
+            };
+            const routeSelect = document.getElementById('rinjaniRouteSelect');
+            if (isKerinci) routeSelect.replaceChildren(new Option('Kersik Tuo → Puncak', 'kersiktuo'), new Option('Bukit Bontak → Puncak → Kersik Tuo', 'bukitbontak'));
+            if (isCarstensz) routeSelect.replaceChildren(new Option('Rute normal / Harrer', 'normal'), new Option('East Ridge', 'eastRidge'), new Option('American Direct', 'americanDirect'));
+            if (isSemeru) routeSelect.replaceChildren(new Option('Ranupani → Ranu Kumbolo · dibuka terbatas', 'ranuKumbolo'), new Option('Lanjutan historis → Mahameru · tertutup', 'mahameruClosed'));
+            if (isMerbabu) routeSelect.replaceChildren(new Option('Selo', 'selo'), new Option('Suwanting', 'suwanting'), new Option('Thekelan', 'thekelan'), new Option('Wekas', 'wekas'), new Option('Cuntel', 'cuntel'));
+            if (isLatimojong) routeSelect.replaceChildren(new Option('Karangan → Rantemario', 'karangan'));
+            if (isLeuser) routeSelect.replaceChildren(new Option('Kedah → Puncak Angkasan, Loser & Leuser', 'kedah'));
+            if (isSlamet) routeSelect.replaceChildren(new Option('Bambangan · sampai batas aman', 'bambangan'), new Option('Dipajaya · sampai batas aman', 'dipajaya'), new Option('Guci Permadi · sampai batas aman', 'guci'), new Option('Baturraden · sampai batas aman', 'baturraden'));
+            if (isSumbing) routeSelect.replaceChildren(new Option('Garung', 'garung'), new Option('Bowongso · cek status tutup', 'bowongso'), new Option('Butuh Kaliangkrik · ditutup sementara', 'butuh'), new Option('Cepit', 'cepit'), new Option('Banaran', 'banaran'));
+            const routeSummary = document.getElementById('rinjaniRouteSummary');
+            const routeDistance = document.getElementById('rinjaniRouteDistance');
+            const stopsList = document.getElementById('rinjaniStopsList');
+            const stopsNote = document.getElementById('rinjaniStopsNote');
+            const expandButton = document.getElementById('rinjaniMapExpand');
+            try {
+                const savedRoute = localStorage.getItem(`summitfund-${isSlamet ? 'slamet' : isSumbing ? 'sumbing' : isLeuser ? 'leuser' : isLatimojong ? 'latimojong' : isMerbabu ? 'merbabu' : isSemeru ? 'semeru' : isCarstensz ? 'carstensz' : isKerinci ? 'kerinci' : 'rinjani'}-route`);
+                if (routes[savedRoute]) routeSelect.value = savedRoute;
+            } catch {}
+            let routeMarkers = [];
+            const updateRoute = (routeId) => {
+                const route = routes[routeId] || (isSlamet ? routes.bambangan : isSumbing ? routes.garung : isLeuser ? routes.kedah : isLatimojong ? routes.karangan : isMerbabu ? routes.selo : isSemeru ? routes.ranuKumbolo : routes.sembalun);
+                routeSummary.textContent = route.summary;
+                const details = routeDetails[routeId] || (isSlamet ? routeDetails.bambangan : isSumbing ? routeDetails.garung : isLeuser ? routeDetails.kedah : isLatimojong ? routeDetails.karangan : isMerbabu ? routeDetails.selo : routeDetails.sembalun);
+                routeDistance.textContent = details.distance;
+                stopsList.replaceChildren(...details.stops.map((name) => { const item = document.createElement('li'); item.textContent = name; return item; }));
+                stopsNote.textContent = details.basis;
+                if (map.getSource('rinjani-route')) {
+                    map.getSource('rinjani-route').setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: route.coordinates } });
+                }
+                if (map.getLayer('route-line')) map.setPaintProperty('route-line', 'line-color', route.closed ? '#d87567' : '#f2c66d');
+                routeMarkers.forEach((marker) => marker.remove());
+                routeMarkers = route.stops.map((stop) => {
+                    const marker = document.createElement('div');
+                    marker.className = `rinjani-map-marker${stop.summit ? ' is-summit' : ''}`;
+                    const label = document.createElement('div');
+                    label.className = 'rinjani-map-route-label';
+                    label.textContent = stop.name;
+                    const element = document.createElement('div');
+                    element.className = 'rinjani-map-pin';
+                    element.append(marker, label);
+                    return new maplibregl.Marker({ element, anchor: 'center' }).setLngLat(stop.coordinates).addTo(map);
+                });
+                const bounds = route.coordinates.reduce((result, point) => result.extend(point), new maplibregl.LngLatBounds(route.coordinates[0], route.coordinates[0]));
+                map.fitBounds(bounds, { padding: 44, maxZoom: 11.2, duration: 800 });
+            };
+
+            map.on('load', () => {
+                map.addSource('rinjani-route', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: routes[routeSelect.value].coordinates } } });
+                map.addLayer({ id: 'route-casing', type: 'line', source: 'rinjani-route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#15211b', 'line-width': 8, 'line-opacity': 0.85 } });
+                map.addLayer({ id: 'route-line', type: 'line', source: 'rinjani-route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#f2c66d', 'line-width': 4, 'line-opacity': 0.98 } });
+                updateRoute(routeSelect.value);
+            });
+            routeSelect.addEventListener('change', () => {
+                try { localStorage.setItem(`summitfund-${isSlamet ? 'slamet' : isSumbing ? 'sumbing' : isLeuser ? 'leuser' : isLatimojong ? 'latimojong' : isMerbabu ? 'merbabu' : isSemeru ? 'semeru' : isCarstensz ? 'carstensz' : isKerinci ? 'kerinci' : 'rinjani'}-route`, routeSelect.value); } catch {}
+                updateRoute(routeSelect.value);
+            });
+            let fallbackPlaceholder = null;
+            const setExpandedLabel = (expanded) => {
+                expandButton.setAttribute('aria-expanded', String(expanded));
+                expandButton.setAttribute('aria-label', expanded ? 'Perkecil peta' : 'Perbesar peta');
+                expandButton.querySelector('span').textContent = expanded ? 'Perkecil' : 'Perbesar';
+                expandButton.querySelector('i').className = `fa-solid ${expanded ? 'fa-compress' : 'fa-expand'}`;
+                window.requestAnimationFrame(() => map.resize());
+            };
+            const exitFallbackExpand = () => {
+                panel.classList.remove('is-expanded');
+                document.body.classList.remove('rinjani-map-expanded');
+                if (fallbackPlaceholder?.parentNode) fallbackPlaceholder.replaceWith(panel);
+                fallbackPlaceholder = null;
+                setExpandedLabel(false);
+            };
+            const enterFallbackExpand = () => {
+                fallbackPlaceholder = document.createComment('Rinjani map position');
+                panel.before(fallbackPlaceholder);
+                document.body.appendChild(panel);
+                panel.classList.add('is-expanded');
+                document.body.classList.add('rinjani-map-expanded');
+                setExpandedLabel(true);
+            };
+            expandButton.addEventListener('click', async () => {
+                if (panel.classList.contains('is-expanded')) { exitFallbackExpand(); return; }
+                if (document.fullscreenElement === panel) { await document.exitFullscreen(); return; }
+                if (panel.requestFullscreen) {
+                    try { await panel.requestFullscreen(); }
+                    catch { enterFallbackExpand(); }
+                } else enterFallbackExpand();
+            });
+            document.addEventListener('fullscreenchange', () => {
+                if (document.fullscreenElement === panel) setExpandedLabel(true);
+                else if (!panel.classList.contains('is-expanded')) setExpandedLabel(false);
+            });
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && panel.classList.contains('is-expanded')) exitFallbackExpand();
+            });
+            map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
+
+            document.getElementById('rinjaniMapReset').addEventListener('click', () => updateRoute(routeSelect.value));
+        }
+    </script>
 
     <!-- SCRIPT LIGHTBOX & DATA OTOMATIS -->
     <script>

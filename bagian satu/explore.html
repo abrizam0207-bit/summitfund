@@ -76,6 +76,20 @@
         display: none;
       }
 
+      .favorites-panel { margin: -1.25rem 0 2.75rem; padding: 1.25rem; border: 1px solid rgba(229,192,123,.25); border-radius: 16px; background: rgba(255,255,255,.025); }
+      .favorites-panel-header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+      .favorites-panel-header h3 { color: #f5f2e9; font: 400 1.5rem 'Playfair Display', serif; }
+      .favorites-count { color: #e5c07b; font-size: .8rem; }
+      .favorites-empty { margin: 0; color: rgba(245,242,233,.65); font-size: .9rem; }
+      .favorites-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+      .favorites-grid:empty { display: none; }
+      .favorite-toggle { position: absolute; z-index: 2; top: .8rem; right: .8rem; display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; color: #fff; background: rgba(20,30,24,.72); cursor: pointer; font-size: 1.05rem; transition: .2s ease; }
+      .favorite-toggle:hover, .favorite-toggle[aria-pressed="true"] { color: #fff; background: #bd5c58; transform: scale(1.06); }
+      .favorite-toggle:focus-visible { outline: 2px solid #e5c07b; outline-offset: 3px; }
+      .favorites-empty[hidden] { display: none; }
+      @media (max-width: 768px) { .favorites-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 520px) { .favorites-grid { grid-template-columns: 1fr; } .favorites-panel { padding: 1rem; } }
+
       .pill {
         display: flex;
         align-items: center;
@@ -355,7 +369,7 @@
     </nav>
 
     <!-- 2. MAIN LIST SECTION -->
-    <section class="explore-main">
+    <section class="explore-main" id="mountainsList">
       <!-- Search & Title -->
       <div class="explore-top-bar reveal">
         <h2>Explore Indonesia's Majestic Mountains</h2>
@@ -376,6 +390,15 @@
         <a href="#" class="pill" data-filter="Maluku"><i class="fa-solid fa-location-dot"></i> Maluku</a>
         <a href="#" class="pill" data-filter="Papua"><i class="fa-solid fa-location-dot"></i> Papua</a>
       </div>
+
+      <section class="favorites-panel reveal" aria-labelledby="favoritesHeading">
+        <div class="favorites-panel-header">
+          <h3 id="favoritesHeading">Favorit</h3>
+          <span class="favorites-count" id="favoritesCount">0 gunung</span>
+        </div>
+        <p class="favorites-empty" id="favoritesEmpty">Tekan ikon hati pada kartu gunung untuk menyimpannya di sini.</p>
+        <div class="favorites-grid" id="favoritesGrid"></div>
+      </section>
 
       <!-- PAGINATION -->
       <div class="pagination reveal" id="paginationContainer">
@@ -570,6 +593,19 @@
         { nama: "Rogojembangan", prov: "Java", tinggi: "2.177" },
       ];
 
+      // Urutkan semua kartu dari puncak tertinggi ke terendah.
+      dataGunung.sort((a, b) => Number(String(b.tinggi).replace(/\D/g, "")) - Number(String(a.tinggi).replace(/\D/g, "")));
+      // Nama dalam tanda kurung dan Rantemario/Latimojong merujuk gunung yang sudah tercantum.
+      const namaGunungUnik = new Set();
+      const namaAsli = new Map([['rantemario', 'latimojong']]);
+      for (let index = 0; index < dataGunung.length; index++) {
+        if (dataGunung[index].prov === 'Papua' && dataGunung[index].nama !== 'Puncak Jaya') { dataGunung.splice(index, 1); index--; continue; }
+        const kunciNama = dataGunung[index].nama.toLowerCase().replace(/\s*\([^)]*\)/g, '').trim();
+        const kunciKanonis = namaAsli.get(kunciNama) || kunciNama;
+        if (namaGunungUnik.has(kunciKanonis)) { dataGunung.splice(index, 1); index--; }
+        else namaGunungUnik.add(kunciKanonis);
+      }
+
       const itemsPerPage = 10;
 
       // Variabel State
@@ -577,6 +613,58 @@
       let currentPage = 1;
       let searchTerm = "";
       let activeFilter = "all";
+      const favoritesKey = "summitfund-favorites";
+
+      function readFavorites() {
+        try {
+          const value = JSON.parse(localStorage.getItem(favoritesKey) || "[]");
+          if (!Array.isArray(value)) return [];
+          return [...new Set(value.map((item) => typeof item === "string" ? item : item?.name).filter(Boolean))];
+        } catch { return []; }
+      }
+
+      function writeFavorites(favorites) {
+        try { localStorage.setItem(favoritesKey, JSON.stringify(favorites)); } catch { /* storage may be unavailable */ }
+      }
+
+      function syncFavoriteButtons() {
+        const favorites = readFavorites();
+        document.querySelectorAll(".favorite-toggle").forEach((button) => {
+          const selected = favorites.includes(button.dataset.favoriteName);
+          button.setAttribute("aria-pressed", String(selected));
+          button.setAttribute("aria-label", `${selected ? "Hapus dari" : "Tambah ke"} favorit: ${button.dataset.favoriteName}`);
+          button.innerHTML = `<i class="fa-${selected ? "solid" : "regular"} fa-heart" aria-hidden="true"></i>`;
+        });
+      }
+
+      function renderFavorites() {
+        const favorites = readFavorites();
+        const grid = document.getElementById("favoritesGrid");
+        const empty = document.getElementById("favoritesEmpty");
+        const count = document.getElementById("favoritesCount");
+        if (!grid || !empty || !count) return;
+        const savedMountains = dataGunung.filter((mountain) => favorites.includes(mountain.nama));
+        count.textContent = `${savedMountains.length} gunung`;
+        empty.hidden = savedMountains.length > 0;
+        grid.innerHTML = savedMountains.map((mountain) => {
+          const image = `./image/${mountain.nama.replace(/\s+/g, "_")}.jpeg`;
+          const detail = `detail.html?gunung=${encodeURIComponent(mountain.nama)}&prov=${encodeURIComponent(mountain.prov)}&tinggi=${encodeURIComponent(mountain.tinggi)}`;
+          return `<article class="explore-card favorite-card"><img src="${image}" data-mountain="${mountain.nama}" onerror="MountainImages.resolve(this)" alt="${mountain.nama}"><button class="favorite-toggle" type="button" data-favorite-name="${mountain.nama}" aria-pressed="true"><i class="fa-solid fa-heart" aria-hidden="true"></i></button><div class="explore-card-info"><div><h3>${mountain.nama}</h3><p><i class="fa-solid fa-mountain"></i> ${mountain.tinggi} mdpl</p><p><i class="fa-solid fa-location-dot"></i> ${mountain.prov}</p></div><a href="${detail}" class="explore-arrow" aria-label="Lihat ${mountain.nama}"><i class="fa-solid fa-arrow-right"></i></a></div></article>`;
+        }).join("");
+        syncFavoriteButtons();
+      }
+
+      document.querySelector(".explore-main").addEventListener("click", (event) => {
+        const button = event.target.closest(".favorite-toggle");
+        if (!button) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const favorites = readFavorites();
+        const name = button.dataset.favoriteName;
+        writeFavorites(favorites.includes(name) ? favorites.filter((item) => item !== name) : [...favorites, name]);
+        renderFavorites();
+      });
+      window.addEventListener("storage", (event) => { if (event.key === favoritesKey) renderFavorites(); });
 
       // 2. FUNGSI BIKIN GRID
       function renderGrid() {
@@ -606,6 +694,7 @@
           const cardHTML = `
                       <div class="explore-card reveal visible">
                           <img src="${imgLokal}" data-mountain="${gunung.nama}" onerror="MountainImages.resolve(this)" alt="${gunung.nama}">
+                          <button class="favorite-toggle" type="button" data-favorite-name="${gunung.nama}" aria-pressed="false" aria-label="Tambah ke favorit: ${gunung.nama}"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
                           <div class="explore-card-info">
                               <div>
                                   <h3>${gunung.nama}</h3>
@@ -632,6 +721,7 @@
         }
 
         mainSection.insertBefore(grid, pagination);
+        syncFavoriteButtons();
       }
 
       // 3. FUNGSI BIKIN PAGINATION
@@ -685,6 +775,7 @@
       function updateUI() {
         renderGrid();
         renderPagination();
+        renderFavorites();
       }
 
       // 5. LOGIKA SEARCH & FILTER
