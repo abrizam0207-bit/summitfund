@@ -112,9 +112,10 @@
       /* --- FEATURED ARTICLE --- */
       .featured-article {
         display: grid;
-        grid-template-columns: 1.2fr 1fr;
-        gap: 3rem;
-        margin-bottom: 4rem;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 2rem;
+        max-width: 1000px;
+        margin: 0 auto 4rem;
         background: #3a4531;
         border-radius: 16px;
         overflow: hidden;
@@ -129,12 +130,12 @@
       .featured-img {
         width: 100%;
         height: 100%;
-        min-height: 400px;
+        min-height: 350px;
         object-fit: cover;
       }
 
       .featured-content {
-        padding: 3rem;
+        padding: 2.25rem;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -152,7 +153,7 @@
 
       .featured-content h2 {
         font-family: "Playfair Display", serif;
-        font-size: 2.8rem;
+        font-size: 2.3rem;
         color: #fff;
         line-height: 1.2;
         margin-bottom: 1rem;
@@ -485,28 +486,6 @@
           <button class="filter-btn" onclick="filterArticles('story', this)">
             Cerita Pendaki
           </button>
-        </div>
-
-        <div class="featured-article reveal" onclick="openArticle(4)">
-          <img
-            src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1000&auto=format&fit=crop"
-            alt="Featured"
-            class="featured-img"
-          />
-          <div class="featured-content">
-            <span class="category">Cerita Pendaki</span>
-            <h2>
-              Mengejar Meteor di Puncak Rinjani: Sebuah Perjalanan Spiritual
-            </h2>
-            <p>
-              Perjalanan 3 hari 2 malam yang menguras fisik, namun membayar
-              semuanya dengan pemandangan galaksi Bima Sakti yang begitu jelas
-              di atas Danau Segara Anak...
-            </p>
-            <span class="read-more"
-              >Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i
-            ></span>
-          </div>
         </div>
 
         <div class="journal-grid" id="articleGrid">
@@ -943,6 +922,7 @@
 
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
+      renderArticles();
     </script>
   </body>
 </html>

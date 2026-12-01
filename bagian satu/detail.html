@@ -483,6 +483,28 @@
             }
         });
     </script>
+    <script>
+      (() => {
+        const guideButton = document.querySelector('.btn-book');
+        if (!guideButton) return;
+        const labels = {
+          id: 'Pesan Pemandu Sekarang',
+          en: 'Book a Guide Now',
+          ja: 'ガイドを予約',
+          ar: 'احجز مرشدًا الآن'
+        };
+        const updateGuideLabel = (language) => {
+          const selectedLanguage = labels[language] ? language : 'id';
+          guideButton.textContent = labels[selectedLanguage];
+          guideButton.lang = selectedLanguage;
+          guideButton.dir = selectedLanguage === 'ar' ? 'rtl' : 'ltr';
+        };
+        let language = 'id';
+        try { language = localStorage.getItem('summitfund-language') || 'id'; } catch (error) {}
+        updateGuideLabel(language);
+        document.addEventListener('summitfund:languagechange', (event) => updateGuideLabel(event.detail.language));
+      })();
+    </script>
 </body>
 </html>
 

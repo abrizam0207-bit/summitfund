@@ -317,7 +317,24 @@
           gap: 1rem;
         }
       }
-    </style>
+          html[dir="rtl"] .search-bar {
+        position: relative;
+        box-sizing: border-box;
+        padding: 0.8rem 2.8rem 0.8rem 1rem;
+        direction: rtl;
+      }
+      html[dir="rtl"] .search-bar i {
+        position: absolute;
+        right: 1.1rem;
+        margin: 0;
+        pointer-events: none;
+      }
+      html[dir="rtl"] .search-bar input {
+        min-width: 0;
+        padding: 0;
+        direction: rtl;
+        text-align: right;
+      }</style>
   </head>
   <body>
     <!-- 1. NAVBAR -->

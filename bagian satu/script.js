@@ -36,6 +36,7 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 const navbar = document.querySelector('.navbar');
 
 window.addEventListener('scroll', () => {
+    if (!navbar) return;
     if (window.scrollY > 50) {
         navbar.classList.add('scrolled');
     } else {
@@ -295,11 +296,17 @@ if (cursorGlow && window.matchMedia("(pointer: fine)").matches) {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) translateNode(node);
-    document.querySelectorAll(".language-switcher").forEach(select => { select.value = language; });
+    document.querySelectorAll(".language-switcher, #languagePicker").forEach(select => { select.value = language; });
     try { localStorage.setItem(storageKey, language); } catch {}
     document.dispatchEvent(new CustomEvent("summitfund:languagechange", { detail: { language } }));
   };
   const addSwitcher = nav => {
+    const existingPicker = nav.querySelector("#languagePicker");
+    if (existingPicker) {
+      existingPicker.addEventListener("change", () => applyLanguage(existingPicker.value));
+      existingPicker.value = currentLanguage;
+      return;
+    }
     if (nav.querySelector(".language-switcher")) return;
     const select = document.createElement("select");
     select.className = "language-switcher";
@@ -427,3 +434,259 @@ window.MountainImages = (() => {
 })();
 
 
+
+/* ACCESSIBLE GALLERY LIGHTBOX */
+(() => {
+    const gallery = document.querySelector('#gallery-grid');
+    if (!gallery) return;
+
+    const images = Array.from(gallery.querySelectorAll('img'));
+    if (!images.length) return;
+
+    const lightbox = document.createElement('div');
+    lightbox.className = 'gallery-lightbox';
+    lightbox.hidden = true;
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.setAttribute('aria-label', 'Tampilan foto galeri');
+    lightbox.innerHTML = `<button class="gallery-lightbox-close" type="button" aria-label="Tutup galeri">&times;</button><button class="gallery-lightbox-prev" type="button" aria-label="Foto sebelumnya">&#10094;</button><figure><img class="gallery-lightbox-image" alt=""><figcaption></figcaption></figure><button class="gallery-lightbox-next" type="button" aria-label="Foto berikutnya">&#10095;</button>`;
+    document.body.appendChild(lightbox);
+
+    const preview = lightbox.querySelector('.gallery-lightbox-image');
+    const caption = lightbox.querySelector('figcaption');
+    const closeButton = lightbox.querySelector('.gallery-lightbox-close');
+    let activeIndex = 0;
+    let lastFocusedElement = null;
+
+    const showImage = (index) => {
+        activeIndex = (index + images.length) % images.length;
+        const image = images[activeIndex];
+        preview.src = image.currentSrc || image.src;
+        preview.alt = image.alt || `Foto galeri ${activeIndex + 1}`;
+        caption.textContent = image.alt || `Foto ${activeIndex + 1} dari ${images.length}`;
+    };
+
+    const openGallery = (index) => {
+        lastFocusedElement = document.activeElement;
+        showImage(index);
+        lightbox.hidden = false;
+        document.body.classList.add('gallery-open');
+        closeButton.focus();
+    };
+
+    const closeGallery = () => {
+        lightbox.hidden = true;
+        document.body.classList.remove('gallery-open');
+        if (lastFocusedElement) lastFocusedElement.focus();
+    };
+
+    images.forEach((image, index) => {
+        image.tabIndex = 0;
+        image.setAttribute('role', 'button');
+        image.setAttribute('aria-label', `Buka foto: ${image.alt || `Foto ${index + 1}`}`);
+        image.addEventListener('click', () => openGallery(index));
+        image.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openGallery(index);
+            }
+        });
+    });
+
+    closeButton.addEventListener('click', closeGallery);
+    lightbox.querySelector('.gallery-lightbox-prev').addEventListener('click', () => showImage(activeIndex - 1));
+    lightbox.querySelector('.gallery-lightbox-next').addEventListener('click', () => showImage(activeIndex + 1));
+    lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) closeGallery();
+    });
+    document.addEventListener('keydown', (event) => {
+        if (lightbox.hidden) return;
+        if (event.key === 'Escape') closeGallery();
+        if (event.key === 'ArrowLeft') showImage(activeIndex - 1);
+        if (event.key === 'ArrowRight') showImage(activeIndex + 1);
+    });
+})();
+/* HOME PAGE LANGUAGE SWITCHER */
+(() => {
+    const picker = document.getElementById('languagePicker');
+    if (!picker) return;
+
+    const syncLanguageLabels = () => {
+        const compact = window.matchMedia('(max-width: 768px)').matches;
+        Array.from(picker.options).forEach((option) => {
+            option.textContent = compact ? option.dataset.short : option.dataset.long;
+        });
+    };
+    syncLanguageLabels();
+    window.addEventListener('resize', syncLanguageLabels, { passive: true });
+    const wrapper = picker.closest('.language-picker');
+    picker.tabIndex = -1;
+    picker.setAttribute('aria-hidden', 'true');
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'language-picker-trigger';
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+    const menu = document.createElement('div');
+    menu.className = 'language-picker-menu';
+    menu.id = 'languagePickerMenu';
+    menu.setAttribute('role', 'listbox');
+    menu.setAttribute('aria-label', 'Language options');
+    const optionButtons = Array.from(picker.options).map((option) => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'language-picker-option';
+        item.setAttribute('role', 'option');
+        item.dataset.value = option.value;
+        const flag = document.createElement('span');
+        flag.className = 'language-picker-flag';
+        flag.textContent = option.dataset.flag;
+        const label = document.createElement('span');
+        label.className = 'language-picker-label';
+        label.textContent = option.dataset.flag;
+        item.append(flag, label);
+        item.addEventListener('click', () => {
+            picker.value = option.value;
+            picker.dispatchEvent(new Event('change', { bubbles: true }));
+            menu.hidden = true;
+            trigger.setAttribute('aria-expanded', 'false');
+            trigger.focus();
+        });
+        menu.appendChild(item);
+        return item;
+    });
+    wrapper.append(trigger, menu);
+
+    const syncPickerUi = () => {
+        const selected = picker.selectedOptions[0];
+        if (!selected) return;
+        trigger.textContent = selected.dataset.flag;
+        trigger.setAttribute('aria-label', selected.dataset.long);
+        trigger.setAttribute('aria-controls', menu.id);
+        optionButtons.forEach((item) => {
+            const active = item.dataset.value === picker.value;
+            item.classList.toggle('is-selected', active);
+            item.setAttribute('aria-selected', String(active));
+        });
+    };
+    trigger.addEventListener('click', () => {
+        menu.hidden = !menu.hidden;
+        trigger.setAttribute('aria-expanded', String(!menu.hidden));
+        if (!menu.hidden) menu.querySelector('.language-picker-option.is-selected')?.focus();
+    });
+    document.addEventListener('click', (event) => {
+        if (!wrapper.contains(event.target)) {
+            menu.hidden = true;
+            trigger.setAttribute('aria-expanded', 'false');
+        }
+    });
+    document.addEventListener('keydown', (event) => {
+        if (menu.hidden) return;
+        if (event.key === 'Escape') {
+            menu.hidden = true;
+            trigger.setAttribute('aria-expanded', 'false');
+            trigger.focus();
+        }
+    });
+    window.addEventListener('resize', syncPickerUi, { passive: true });
+
+    const translations = {
+        en: {
+            languageLabel: 'Choose language', pageTitle: 'Summitfund - Find Your Next Adventure', home: 'Home', explore: 'Explore', about: 'About',
+            heroEyebrow: 'DISCOVER THE BEAUTY OF NATURE', scrollDown: 'Scroll Down', aboutEyebrow: 'ABOUT SUMMITFUND', menuLabel: 'Menu', heroTitle: 'Find Your Next<br>Adventure.',
+            heroDesc: 'Discover breathtaking destinations<br>and experience the beauty of the mountains.',
+            exploreDestinations: 'Explore Destinations', featuredDestinations: 'Featured Destinations', mountRinjani: 'Mount Rinjani', mountBromo: 'Mount Bromo', mountSemeru: 'Mount Semeru', mountMerbabu: 'Mount Merbabu', locationRinjani: 'Lombok, Indonesia', locationEastJava: 'East Java, Indonesia', locationCentralJava: 'Central Java, Indonesia',
+            viewAllDestinations: 'View All Destinations', aboutTitle: 'The World Is Bigger<br>Than Your Comfort Zone.',
+            aboutText: 'Summitfund is built for those who seek adventure, appreciate nature, and find inspiration beyond the ordinary.',
+            ourStory: 'Our Story', mountainJournal: 'Mountain Journal', viewArticles: 'View More Articles',
+            journalTipTitle: 'Hiking Tips for Beginners', journalTipText: 'Simple preparation for a safer trip.',
+            journalGearTitle: 'Essential Hiking Gear', journalGearText: 'Important items you should not leave behind.',
+            journalNatureTitle: 'Protecting the Outdoors', journalNatureText: 'Small steps toward a healthier natural world.',
+            gallery: 'Gallery', viewAll: 'View All', newsletterTitle: 'Stay Inspired. Keep Exploring.',
+            newsletterText: 'Subscribe to our journal and discover new places worth exploring.',
+            emailPlaceholder: 'Your email address', subscribe: 'Subscribe', copyright: '© 2026 Summitfund. All rights reserved.'
+        },
+        id: {
+            languageLabel: 'Pilih bahasa', pageTitle: 'Summitfund - Temukan Petualanganmu', home: 'Beranda', explore: 'Jelajahi', about: 'Tentang',
+            heroEyebrow: 'TEMUKAN KEINDAHAN ALAM', scrollDown: 'Gulir ke Bawah', aboutEyebrow: 'TENTANG SUMMITFUND', menuLabel: 'Menu', heroTitle: 'Temukan<br>Petualanganmu.',
+            heroDesc: 'Temukan destinasi yang menakjubkan<br>dan rasakan keindahan pegunungan.',
+            exploreDestinations: 'Jelajahi Destinasi', featuredDestinations: 'Destinasi Pilihan', mountRinjani: 'Gunung Rinjani', mountBromo: 'Gunung Bromo', mountSemeru: 'Gunung Semeru', mountMerbabu: 'Gunung Merbabu', locationRinjani: 'Lombok, Indonesia', locationEastJava: 'Jawa Timur, Indonesia', locationCentralJava: 'Jawa Tengah, Indonesia',
+            viewAllDestinations: 'Lihat Semua Destinasi', aboutTitle: 'Dunia Lebih Luas<br>dari Zona Nyamanmu.',
+            aboutText: 'Summitfund hadir untuk para pencari petualangan yang mencintai alam dan menemukan inspirasi di setiap perjalanan.',
+            ourStory: 'Kisah Kami', mountainJournal: 'Jurnal Pendakian', viewArticles: 'Lihat Artikel Lainnya',
+            journalTipTitle: 'Tips Pendakian untuk Pemula', journalTipText: 'Persiapan sederhana untuk perjalanan yang aman.',
+            journalGearTitle: 'Perlengkapan Wajib Mendaki', journalGearText: 'Barang penting yang tidak boleh ketinggalan.',
+            journalNatureTitle: 'Menjaga Kelestarian Alam', journalNatureText: 'Langkah kecil untuk alam yang lebih baik.',
+            gallery: 'Galeri', viewAll: 'Lihat Semua', newsletterTitle: 'Tetap Terinspirasi. Terus Jelajahi.',
+            newsletterText: 'Ikuti jurnal kami dan temukan tempat baru yang menarik untuk dijelajahi.',
+            emailPlaceholder: 'Alamat email Anda', subscribe: 'Berlangganan', copyright: '© 2026 Summitfund. Hak cipta dilindungi.'
+        },
+        ja: {
+            languageLabel: '言語を選択', pageTitle: 'Summitfund - 次の冒険を見つけよう',
+            home: 'ホーム', explore: '探す', about: '紹介',
+            heroEyebrow: '自然の美しさを見つけよう', scrollDown: '下へスクロール', aboutEyebrow: 'SUMMITFUNDについて', menuLabel: 'メニュー',
+            heroTitle: '次の冒険を<br>見つけよう。', heroDesc: '心を動かす旅先を見つけて、<br>山々の美しさを体験しよう。',
+            exploreDestinations: '旅先を探す', featuredDestinations: 'おすすめの山', mountRinjani: 'リンジャニ山', mountBromo: 'ブロモ山', mountSemeru: 'スメル山', mountMerbabu: 'ムルバブ山',
+            locationRinjani: 'インドネシア、ロンボク島', locationEastJava: 'インドネシア、東ジャワ', locationCentralJava: 'インドネシア、中部ジャワ',
+            viewAllDestinations: 'すべての旅先を見る', aboutTitle: '世界はあなたの<br>居心地のよい場所より広い。',
+            aboutText: 'Summitfundは、冒険を求め、自然を愛し、特別な旅にインスピレーションを見つける人のためにあります。',
+            ourStory: '私たちについて', mountainJournal: '登山ジャーナル', viewArticles: '記事をもっと見る',
+            journalTipTitle: '初心者向け登山のヒント', journalTipText: '安全な旅のためのシンプルな準備。',
+            journalGearTitle: '登山に必要な装備', journalGearText: '忘れずに持っていきたい大切な道具。',
+            journalNatureTitle: '自然を守ろう', journalNatureText: '自然をより良くする小さな一歩。',
+            gallery: 'ギャラリー', viewAll: 'すべて見る', newsletterTitle: 'インスピレーションを胸に。冒険を続けよう。',
+            newsletterText: 'ジャーナルを購読して、新しい旅先を見つけましょう。', emailPlaceholder: 'メールアドレス', subscribe: '購読する', copyright: '© 2026 Summitfund. All rights reserved.'
+        },
+        ar: {
+            languageLabel: 'اختر اللغة', pageTitle: 'Summitfund - اكتشف مغامرتك القادمة',
+            home: 'الرئيسية', explore: 'استكشف', about: 'من نحن',
+            heroEyebrow: 'اكتشف جمال الطبيعة', scrollDown: 'مرر للأسفل', aboutEyebrow: 'عن SUMMITFUND', menuLabel: 'القائمة',
+            heroTitle: 'اكتشف<br>مغامرتك القادمة.', heroDesc: 'اكتشف وجهات مذهلة<br>واستمتع بجمال الجبال.',
+            exploreDestinations: 'استكشف الوجهات', featuredDestinations: 'وجهات مختارة', mountRinjani: 'جبل رينجاني', mountBromo: 'جبل برومو', mountSemeru: 'جبل سيميرو', mountMerbabu: 'جبل ميربابو',
+            locationRinjani: 'لومبوك، إندونيسيا', locationEastJava: 'جاوة الشرقية، إندونيسيا', locationCentralJava: 'جاوة الوسطى، إندونيسيا',
+            viewAllDestinations: 'عرض جميع الوجهات', aboutTitle: 'العالم أوسع<br>من منطقة راحتك.',
+            aboutText: 'صُمم Summitfund لمحبي المغامرة والطبيعة، ولكل من يجد الإلهام في الرحلات الاستثنائية.',
+            ourStory: 'قصتنا', mountainJournal: 'يوميات تسلق الجبال', viewArticles: 'عرض المزيد من المقالات',
+            journalTipTitle: 'نصائح للمبتدئين في التسلق', journalTipText: 'استعداد بسيط لرحلة أكثر أمانًا.',
+            journalGearTitle: 'معدات التسلق الأساسية', journalGearText: 'أغراض مهمة لا ينبغي نسيانها.',
+            journalNatureTitle: 'حماية الطبيعة', journalNatureText: 'خطوات صغيرة من أجل طبيعة أفضل.',
+            gallery: 'معرض الصور', viewAll: 'عرض الكل', newsletterTitle: 'استلهم وواصل الاستكشاف.',
+            newsletterText: 'اشترك في مجلتنا واكتشف أماكن جديدة تستحق الزيارة.', emailPlaceholder: 'بريدك الإلكتروني', subscribe: 'اشترك', copyright: '© 2026 Summitfund. جميع الحقوق محفوظة.'
+        }
+    };
+
+    const setLanguage = (language) => {
+        const dictionary = translations[language] || translations.en;
+        document.documentElement.lang = language;
+        document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+        document.title = dictionary.pageTitle;
+        document.querySelectorAll('[data-i18n]').forEach((element) => {
+            const value = dictionary[element.dataset.i18n];
+            if (value !== undefined) element.textContent = value;
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach((element) => {
+            const value = dictionary[element.dataset.i18nHtml];
+            if (value !== undefined) element.innerHTML = value;
+        });
+        document.querySelectorAll('[data-i18n-aria]').forEach((element) => {
+            const value = dictionary[element.dataset.i18nAria];
+            if (value !== undefined) element.setAttribute('aria-label', value);
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
+            const value = dictionary[element.dataset.i18nPlaceholder];
+            if (value !== undefined) element.setAttribute('placeholder', value);
+        });
+        picker.value = language;
+        picker.setAttribute('aria-label', dictionary.languageLabel);
+        syncPickerUi();
+        try { localStorage.setItem('summitfund-language', language); } catch (error) { /* storage may be disabled */ }
+    };
+
+    picker.addEventListener('change', () => { setLanguage(picker.value); syncPickerUi(); });
+    let savedLanguage = 'id';
+    try {
+        const storedLanguage = localStorage.getItem('summitfund-language');
+        if (translations[storedLanguage]) savedLanguage = storedLanguage;
+    } catch (error) { /* use Indonesian by default */ }
+    setLanguage(savedLanguage);
+})();
